@@ -1,0 +1,20 @@
+schema_version: 1
+task_id: T-564ceb631b5c
+title: 'Issue #11：统一 Elvoye V1 通信接入与闪电启动口令（不改 GPU 业务）'
+project_id: null
+status: blocked
+actor: gemini
+session: sess-b9205d2e81a8
+runtime: antigravity
+role: executor
+source: github_issue
+issues:
+- '11'
+source_anchors:
+- github:Elespeed/Elvortix#11
+created_at: '2026-12-25T22:59:02+08:00'
+updated_at: '2026-12-26T01:16:26+08:00'
+summary: '已完成 Elvoye v1.0.2（ef0a391）单源 AGENTS.md 模板刷新、本机全局 elantio.cmd / elvoye PATH 与 .elantio/local 旧路径修复，以及通信与安装冒烟验收；准备提交推送候选分支。Elantio
+  上游 Issue #9 尚未合入发布正式内核，继续保留已校验 0.1.0（750d46f）。'
+next_step: 待 Elespeed/Elantio#9 合并并发布正式版本/内核后，按需执行 Elantio 通信层内核升级；由仓库所有者审阅候选分支并按授权合入 main。
+result: result.md

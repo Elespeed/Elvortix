@@ -1,0 +1,1 @@
+已升级并刷新 Elvoye v1.0.2（ef0a391）单源受管块；已修复本机全局 elantio.cmd、用户 PATH、.elantio/local/install.json、.elantio/local/policy.json 与外部工作区 repo-binding.json 的旧路径引用；elantio install --check（healthy=true, ready=true）与 elvoye 最小冒烟全部通过；.elantio/ 受管工程记录未改动。待上游 Elespeed/Elantio#9 发布正式内核后补齐 Elantio 通信层升级。
