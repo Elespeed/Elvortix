@@ -1,0 +1,10 @@
+schema_version: 1
+kind: documentation-task
+id: elantio-onboarding
+project_id: elvortix
+title: Elvortix 改名与 Elantio 0.1.0 接入验收
+depends_on: []
+prompt: prompt.md
+state: state.json
+objectives: []
+exit_criteria: []

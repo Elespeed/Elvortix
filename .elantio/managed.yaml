@@ -1,0 +1,3 @@
+schema_version: 1
+projects:
+  elvortix: projects/elvortix/project.yaml

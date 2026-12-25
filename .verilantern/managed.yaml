@@ -1,6 +1,0 @@
-schema_version: 1
-projects:
-  electrix-3d: projects/electrix-3d/project.yaml
-  engineering-foundation: projects/electrix-3d/projects/engineering-foundation/project.yaml
-  frame-verification: projects/electrix-3d/projects/frame-verification/project.yaml
-  advanced-3d-renderer: projects/electrix-3d/projects/advanced-3d-renderer/project.yaml

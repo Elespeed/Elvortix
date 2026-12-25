@@ -75,9 +75,9 @@ fpga/projectxx
 .Xil
 .agents
 .claude.json
-
-.verilantern/runs/
-.verilantern/local/
-.verilantern/**/.vl-*.lock
-# Derived HEAD-bound capability index; rebuild locally via `vl capability rebuild --repo .`
-.verilantern/capabilities.json
+# >>> ELANTIO:BOOTSTRAP:BEGIN >>>
+.elantio/local/
+.elantio/runs/
+.elantio/config.local.*
+.elantio/managed/**/binding.json
+# <<< ELANTIO:BOOTSTRAP:END <<<

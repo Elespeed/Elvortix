@@ -1,0 +1,6 @@
+schema_version: 1
+kind: documentation-project
+id: elvortix
+title: Electrix-3d
+tasks:
+- tasks/elantio-onboarding/task.yaml

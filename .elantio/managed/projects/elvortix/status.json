@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project_id": "elvortix",
+  "task_states": [
+    "tasks/elantio-onboarding/state.json"
+  ],
+  "status": "planned",
+  "healthy": true,
+  "source_fingerprint": "4d9454eb416b97c31dd06fb36204eb66a7af10180faebe6b1f66f48f29a2e4fb",
+  "summary": {
+    "total_tasks": 1,
+    "direct_tasks": 1,
+    "descendant_projects": 0,
+    "execution_counts": {
+      "draft": 1
+    },
+    "acceptance_counts": {
+      "unknown": 1
+    },
+    "integration_counts": {
+      "unknown": 1
+    },
+    "resource_counts": {
+      "unrecorded": 1
+    },
+    "nodes": {
+      "total": 0,
+      "completed": 0,
+      "pending": 0,
+      "running": 0,
+      "blocked": 0,
+      "stale": 0,
+      "other": 0
+    },
+    "blocked_reasons": [],
+    "remaining_items": [],
+    "evidence_index": [],
+    "tasks": {
+      "elantio-onboarding": {
+        "title": "Elvortix 改名与 Elantio 0.1.0 接入验收",
+        "status": "draft",
+        "depends_on": [],
+        "execution": {
+          "status": "draft",
+          "source": "state.json",
+          "binding": "unbound"
+        },
+        "acceptance": {
+          "verdict": "unknown",
+          "gate_ids": []
+        },
+        "integration": {
+          "status": "unknown"
+        },
+        "resources": {
+          "status": "unrecorded"
+        },
+        "nodes": {
+          "total": 0,
+          "completed": 0,
+          "completed_ids": [],
+          "incomplete_ids": []
+        },
+        "blockers": [],
+        "remaining": [],
+        "evidence": [],
+        "updated_at": null,
+        "healthy": true
+      }
+    },
+    "children": {}
+  },
+  "issues": []
+}

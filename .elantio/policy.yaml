@@ -1,0 +1,5 @@
+schema_version: 1
+default_remote: origin
+default_verification_tier: l2
+default_verification_mode: fast
+require_clean_source_on_verify: true
