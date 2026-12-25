@@ -80,4 +80,5 @@ fpga/projectxx
 .elantio/runs/
 .elantio/config.local.*
 .elantio/managed/**/binding.json
+.verilantern/local/
 # <<< ELANTIO:BOOTSTRAP:END <<<

@@ -21,7 +21,7 @@
 - 禁止提交凭据、私有路径、原始日志或未经授权的论文内容。
 - Elvoye V1 为本仓库跨 Agent 通信协议与协作 Task 入口；Elantio 继续独立管理工程 Project/Task、验证与安全门禁，两者仅在必要时通过 ID 关联，不做双向状态同步或复制工程状态。
 <!-- ELANTIO:BOOTSTRAP:BEGIN -->
-Elantio commit: 750d46fe6cf2a41de55ebc6b025b1d4386e05540
+Elantio commit: 628586703fe3a828b9c325d962803c9beb894c99
 PowerShell: $r = Get-Content -Raw -Encoding UTF8 .elantio/local/install.json | ConvertFrom-Json; $exe, $rest = $r.cli_invocation; & $exe @rest install --check
 Linux/WSL (Bash): mapfile -t vl_argv < <(jq -r '.cli_invocation[]' .elantio/local/install.json); "${vl_argv[@]}" install --check
 核对固定提交与 Skills 来源，再读取 skills/elantio/SKILL.md。
