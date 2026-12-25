@@ -3,9 +3,9 @@ task_id: T-564ceb631b5c
 title: 'Issue #11：统一 Elvoye V1 通信接入与闪电启动口令（不改 GPU 业务）'
 project_id: null
 status: completed
-actor: gemini
-session: sess-b9205d2e81a8
-runtime: antigravity
+actor: codex
+session: sess-8585a55b9408
+runtime: t3-code
 role: executor
 source: github_issue
 issues:
@@ -13,9 +13,9 @@ issues:
 source_anchors:
 - github:Elespeed/Elvortix#11
 created_at: '2026-12-25T22:59:02+08:00'
-updated_at: '2026-12-26T01:34:41+08:00'
-summary: '已完成 Issue #11 最终收尾：确认 Elvoye v1.0.2 正式版（b6f1774），升级 Elantio 安装配置至已校验候选内核 0.1.0-628586703fe3，保留既有 GPU 工程状态并通过通信、版本与安装入口最小冒烟验证。'
-next_step: 由仓库所有者审阅候选分支 feat/elvoye-v1-lightning-entry 并按授权合入 main；如需启用远程可执行指派，在宿主授权后配置 .elvoye/config.yaml 中的 trusted_github_authors。
+updated_at: '2026-12-26T01:54:26+08:00'
+summary: 'Issue #11 候选成果已升级至 Elantio 正式内核 0.1.0-2e78bed58038，安装与通信最小冒烟通过。'
+next_step: '交付回复见 GitHub Issue #11。'
 result: result.md
 history:
 - at: '2026-12-26T01:34:41+08:00'
@@ -23,3 +23,8 @@ history:
   session: sess-b9205d2e81a8
   status: completed
   reason: Status changed
+- at: '2026-12-26T01:53:50+08:00'
+  actor: codex
+  session: sess-8585a55b9408
+  status: completed
+  reason: Actor/session changed
