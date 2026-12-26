@@ -1,0 +1,24 @@
+schema_version: 1
+task_id: T-776f1aae9a11
+title: 'Issue #17: GPU V01/V02 完整验证框架与限时专项回归 (#12-#16)'
+project_id: elvortix
+status: in_progress
+actor: antigravity
+session: sess-7b31c56b74d3
+runtime: t3-code
+role: architect
+source: github_issue
+issues:
+- '#17'
+- '#12'
+- '#13'
+- '#14'
+- '#15'
+- '#16'
+source_anchors:
+- msg-20261226-elvortix-gpu-verify-01
+created_at: '2026-12-26T22:39:15+08:00'
+updated_at: '2026-12-26T22:39:15+08:00'
+summary: '总控接管 #17 及 #12-#16，建立统一候选分支 gpu-verification/v01-v02-framework，审计 RTL 语义并调度 A-E 并行开发'
+next_step: 冻结契约与场景样例，分派 Codex A-E 并行开发
+result: result.md
