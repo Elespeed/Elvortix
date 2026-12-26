@@ -1,0 +1,31 @@
+schema_version: 1
+task_id: T-4e2fd0571c07
+title: 'Issue #23: GPU Verify R2 纹理修复、实测覆盖、多帧比对及扩展回归 (#18-#22)'
+project_id: elvortix
+status: completed
+actor: gemini
+session: sess-095da748904b
+runtime: t3-code
+role: architect
+source: github_issue
+issues:
+- '#23'
+- '#18'
+- '#19'
+- '#20'
+- '#21'
+- '#22'
+source_anchors:
+- github:issue:23#msg-20261226-elvortix-gpu-r2-01
+created_at: '2026-12-27T00:03:53+08:00'
+updated_at: '2026-12-27T01:16:33+08:00'
+summary: '完成第二轮 GPU 验证专项 #23 (#18-#22)：PD-05 修复独立提交、硬件事件实测覆盖 71/71、逐帧三方比对、10/10 基线 + 44/44 冻结 + 12/12 极限 + 3/3 负例 + 200/200
+  随机种子全绿。'
+next_step: 等待宿主评审候选分支 origin/gpu-verification/v01-v02-framework 并决定是否合入 main。
+result: result.md
+history:
+- at: '2026-12-27T01:16:33+08:00'
+  actor: gemini
+  session: sess-095da748904b
+  status: completed
+  reason: Status changed
