@@ -2,7 +2,7 @@ schema_version: 1
 task_id: T-776f1aae9a11
 title: 'Issue #17: GPU V01/V02 完整验证框架与限时专项回归 (#12-#16)'
 project_id: elvortix
-status: in_progress
+status: completed
 actor: antigravity
 session: sess-7b31c56b74d3
 runtime: t3-code
@@ -18,7 +18,13 @@ issues:
 source_anchors:
 - msg-20261226-elvortix-gpu-verify-01
 created_at: '2026-12-26T22:39:15+08:00'
-updated_at: '2026-12-26T22:39:15+08:00'
-summary: '总控接管 #17 及 #12-#16，建立统一候选分支 gpu-verification/v01-v02-framework，审计 RTL 语义并调度 A-E 并行开发'
-next_step: 冻结契约与场景样例，分派 Codex A-E 并行开发
+updated_at: '2026-12-26T23:24:15+08:00'
+summary: '完成 Issue #17 及 #12-#16 全部框架开发、集成、限时专项回归与 DEFECT-01 修复复测，待宿主裁决 DEFECT-02/PD-05 与后续合入'
+next_step: 等待宿主审核候选分支 gpu-verification/v01-v02-framework 并裁决 DEFECT-02 (pico_gs_core_top.sv:591-592 U/V 对调)
 result: result.md
+history:
+- at: '2026-12-26T23:24:15+08:00'
+  actor: antigravity
+  session: sess-7b31c56b74d3
+  status: completed
+  reason: Status changed

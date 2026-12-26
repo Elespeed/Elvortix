@@ -81,6 +81,9 @@
 | PD-02 | 共享边规则 | 三边全包含 `>= 0` / `<= 0` | Top-left fill rule 避免共享边双写 | 冻结全包含规则为当前基线；不静默改为 top-left |
 | PD-03 | Dither 与参考模型 | `dither.sv` 注释称上游 digital twin 忽略 `dither_en` | 启用 dither 时应与硬件 Bayer 偏移一致 | C 模型实现精确 `dither_en=0/1` 两条路径并分别标注 |
 | PD-04 | 倒数近似误差 | `raster_recip_area` / `raster_recip_q` 使用 LUT 近似 | 精确有理数/浮点除法 | C 复现硬件定点契约，D 给出精确数学误差分布与分类 |
+| PD-05 | 纹理 U/V 连线对调（`DEFECT-02`） | `pico_gs_core_top.sv:591-592` 将 `rast_frag_uv0[15:0]` 接 `frag_u0`、`[31:16]` 接 `frag_v0`，与 `raster_edge_walk.sv:636`（`{U[31:16], V[15:0]}`）相反；Task 03 基线 `gpu_subsystem_frame_tb.sv:213,248` 已按对调语义编写 | `frag_u0=rast_frag_uv0[31:16]`, `frag_v0=rast_frag_uv0[15:0]` | 本轮保留原 10 项基线目标不破坏，不降低 C/D 检查强度，单独上报待宿主裁决同步修复 RTL 与基线 TB |
+
+> **本轮已修复缺陷**：`DEFECT-01`（`rtl/gpu_pico/components/rasterizer/src/rasterizer.sv:971-978`：`S_RECIP_WAIT` 未在 `recip_area_valid_out` 同拍判别单周期脉冲 `recip_area_degenerate`，导致零面积退化三角形写入 Setup FIFO 并光栅化出冗余像素）已于隔离提交 `04fddf9` 修复并通过先失败后通过复测。
 
 ---
 
