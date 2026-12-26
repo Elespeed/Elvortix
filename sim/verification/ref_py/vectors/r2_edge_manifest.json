@@ -1,0 +1,3054 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "tex_u_repeat",
+      "category": "tex_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "tex_u",
+      "parameter_range": {
+        "axis": "u",
+        "apparent_texels": [
+          -2,
+          -1,
+          0,
+          15,
+          16,
+          17
+        ],
+        "wrap_u": 0,
+        "wrap_v": 0
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "u: -2 -> 14",
+          "exact_rgb565": 2016
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: -1 -> 15",
+          "exact_rgb565": 65535
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: 0 -> 0",
+          "exact_rgb565": 63488
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: 15 -> 15",
+          "exact_rgb565": 65535
+        },
+        {
+          "x": 56,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: 16 -> 0",
+          "exact_rgb565": 63488
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "u: 17 -> 1",
+          "exact_rgb565": 31
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "tex_u_repeat",
+        "seed": 21,
+        "description": "tex_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 704,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 832,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 704,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 896,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1024,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 896,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 1088,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1216,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1088,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tex_u_clamp",
+      "category": "tex_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "tex_u",
+      "parameter_range": {
+        "axis": "u",
+        "apparent_texels": [
+          -2,
+          -1,
+          0,
+          15,
+          16,
+          17
+        ],
+        "wrap_u": 1,
+        "wrap_v": 0
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: -2 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: -1 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: 0 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: 15 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 56,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: 16 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: 17 -> 15",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": "unsupported texture config",
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "tex_u_clamp",
+        "seed": 21,
+        "description": "tex_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139616257
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 704,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 832,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 704,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 896,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1024,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 896,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 1088,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1216,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1088,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tex_u_mirror",
+      "category": "tex_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "tex_u",
+      "parameter_range": {
+        "axis": "u",
+        "apparent_texels": [
+          -2,
+          -1,
+          0,
+          15,
+          16,
+          17
+        ],
+        "wrap_u": 2,
+        "wrap_v": 0
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "u: -2 -> 1",
+          "exact_rgb565": null
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: -1 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "u: 0 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: 15 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 56,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "u: 16 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "u: 17 -> 14",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": "unsupported texture config",
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "tex_u_mirror",
+        "seed": 21,
+        "description": "tex_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139681793
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -512,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": -256,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 704,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 832,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 704,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3840,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 896,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1024,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 896,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4096,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 1088,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1216,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1088,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 4352,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tex_v_repeat",
+      "category": "tex_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "tex_v",
+      "parameter_range": {
+        "axis": "v",
+        "apparent_texels": [
+          -2,
+          -1,
+          0,
+          15,
+          16,
+          17
+        ],
+        "wrap_u": 0,
+        "wrap_v": 0
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "v: -2 -> 14",
+          "exact_rgb565": 2016
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: -1 -> 15",
+          "exact_rgb565": 31
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: 0 -> 0",
+          "exact_rgb565": 63488
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: 15 -> 15",
+          "exact_rgb565": 31
+        },
+        {
+          "x": 56,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: 16 -> 0",
+          "exact_rgb565": 63488
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "v: 17 -> 1",
+          "exact_rgb565": 2016
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "tex_v_repeat",
+        "seed": 21,
+        "description": "tex_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 704,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 832,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 704,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 896,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1024,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 896,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 1088,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1216,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1088,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tex_v_clamp",
+      "category": "tex_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "tex_v",
+      "parameter_range": {
+        "axis": "v",
+        "apparent_texels": [
+          -2,
+          -1,
+          0,
+          15,
+          16,
+          17
+        ],
+        "wrap_u": 0,
+        "wrap_v": 1
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: -2 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: -1 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: 0 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: 15 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 56,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: 16 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: 17 -> 15",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": "unsupported texture config",
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "tex_v_clamp",
+        "seed": 21,
+        "description": "tex_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139812865
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 704,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 832,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 704,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 896,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1024,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 896,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 1088,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1216,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1088,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tex_v_mirror",
+      "category": "tex_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "tex_v",
+      "parameter_range": {
+        "axis": "v",
+        "apparent_texels": [
+          -2,
+          -1,
+          0,
+          15,
+          16,
+          17
+        ],
+        "wrap_u": 0,
+        "wrap_v": 2
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 31,
+          "behavior": "v: -2 -> 1",
+          "exact_rgb565": null
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: -1 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "v: 0 -> 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: 15 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 56,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "v: 16 -> 15",
+          "exact_rgb565": null
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "v: 17 -> 14",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": "unsupported texture config",
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "tex_v_mirror",
+        "seed": 21,
+        "description": "tex_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194140075009
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -512,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": -256,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 704,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 832,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 704,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 3840,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 896,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1024,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 896,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4096,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 1088,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1216,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 1088,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 4352,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dither_off",
+      "category": "dither_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "dither",
+      "parameter_range": {
+        "dither_en": 0,
+        "rgba": [
+          100796159,
+          255,
+          4294967295
+        ],
+        "register_bit": 10
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 0,
+          "behavior": "Bayer 0",
+          "exact_rgb565": 0
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "cpp_rgb565": 0,
+          "behavior": "Bayer 8 crosses RGB565 thresholds",
+          "exact_rgb565": 0
+        },
+        {
+          "x": 21,
+          "y": 8,
+          "cpp_rgb565": 0,
+          "behavior": "Bayer 8 keeps black in the lowest bin",
+          "exact_rgb565": 0
+        },
+        {
+          "x": 33,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "Bayer 8 saturates white",
+          "exact_rgb565": 65535
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "dither_off",
+        "seed": 21,
+        "description": "dither_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519262783091
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 100796159
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 100796159
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 100796159
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 255
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 255
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 255
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dither_on",
+      "category": "dither_boundary",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "dither",
+      "parameter_range": {
+        "dither_en": 1,
+        "rgba": [
+          100796159,
+          255,
+          4294967295
+        ],
+        "register_bit": 10
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 0,
+          "behavior": "Bayer 0",
+          "exact_rgb565": null
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "cpp_rgb565": 2081,
+          "behavior": "Bayer 8 crosses RGB565 thresholds",
+          "exact_rgb565": null
+        },
+        {
+          "x": 21,
+          "y": 8,
+          "cpp_rgb565": 0,
+          "behavior": "Bayer 8 keeps black in the lowest bin",
+          "exact_rgb565": null
+        },
+        {
+          "x": 33,
+          "y": 8,
+          "cpp_rgb565": 65535,
+          "behavior": "Bayer 8 saturates white",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": "unsupported render mode",
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "dither_on",
+        "seed": 21,
+        "description": "dither_boundary",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 1049
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519262783091
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 100796159
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 100796159
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 100796159
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 320,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 255
+                  },
+                  {
+                    "x": 448,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 255
+                  },
+                  {
+                    "x": 320,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 255
+                  }
+                ]
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 512,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 640,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 512,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 0,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_32768",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": 32768,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 63488,
+          "behavior": "unit reciprocal, U=0",
+          "exact_rgb565": 63488
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_32768",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 32768,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_1",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": 1,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "saturated reciprocal, U=1",
+          "exact_rgb565": 63488
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_1",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 1,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 1,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 1,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_2",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": 2,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "saturated reciprocal, U=1",
+          "exact_rgb565": 63488
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_2",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 2,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 2,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 2,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_3",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "hw_reachable",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": 3,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": 2016,
+          "behavior": "saturated reciprocal, U=1",
+          "exact_rgb565": 63488
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_3",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 3,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 3,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 3,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_0",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "undefined",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": 0,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": null,
+          "behavior": "zero has no mathematical reciprocal",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_0",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 0,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 0,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 0,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_-1",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "unsupported",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": -1,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": null,
+          "behavior": "unsigned vertex field cannot encode negative Q",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_-1",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": -1,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": -1,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": -1,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "q_65536",
+      "category": "perspective_q_limit",
+      "seed": 21,
+      "reachability": "unsupported",
+      "pair_group": "perspective_q",
+      "parameter_range": {
+        "q_raw": 65536,
+        "q_fraction_bits": 15,
+        "positive_encoding_range": [
+          1,
+          65535
+        ]
+      },
+      "hand_anchors": [
+        {
+          "x": 8,
+          "y": 8,
+          "cpp_rgb565": null,
+          "behavior": "outside the 16-bit vertex field",
+          "exact_rgb565": null
+        }
+      ],
+      "exact_model_error": null,
+      "scene": {
+        "schema_version": 1,
+        "scene_id": "q_65536",
+        "seed": 21,
+        "description": "perspective_q_limit",
+        "clock_mode": "sync",
+        "clock_cfg": {
+          "core_half_ns": 10,
+          "pixel_half_ns": 20,
+          "phase_ns": 0
+        },
+        "backpressure": {
+          "mode": "none",
+          "aw_delay": 0,
+          "w_delay": 0,
+          "b_stall": 0,
+          "r_stall": 0
+        },
+        "textures": [
+          {
+            "kind": "checker",
+            "phase": 0
+          }
+        ],
+        "frames": [
+          {
+            "frame_id": 1,
+            "check_video": true,
+            "clear": {
+              "color_en": true,
+              "z_en": true,
+              "rgb565": 0
+            },
+            "commands": [
+              {
+                "op": "set_render_mode",
+                "value": 25
+              },
+              {
+                "op": "set_combiner",
+                "value": 8534451519212319601
+              },
+              {
+                "op": "set_texture",
+                "value": 13194139550721
+              },
+              {
+                "op": "draw_triangle",
+                "vertices": [
+                  {
+                    "x": 128,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 65536,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 256,
+                    "y": 128,
+                    "z": 8192,
+                    "q": 65536,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  },
+                  {
+                    "x": 128,
+                    "y": 256,
+                    "z": 8192,
+                    "q": 65536,
+                    "s": 3,
+                    "t": 0,
+                    "rgba": 4294967295
+                  }
+                ]
+              },
+              {
+                "op": "flush"
+              },
+              {
+                "op": "present"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
