@@ -1,0 +1,920 @@
+{
+  "schema_version": 1,
+  "scene_id": "geometry_v1_15",
+  "seed": 15,
+  "description": "Seeded directed geometry",
+  "clock_mode": "sync",
+  "clock_cfg": {
+    "core_half_ns": 10.0,
+    "pixel_half_ns": 20.0,
+    "phase_ns": 0.0
+  },
+  "backpressure": {
+    "mode": "none",
+    "aw_delay": 0,
+    "w_delay": 0,
+    "b_stall": 0,
+    "r_stall": 0
+  },
+  "textures": [
+    {
+      "kind": "checker",
+      "phase": 0
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": 1,
+      "check_video": true,
+      "clear": {
+        "color_en": true,
+        "z_en": true,
+        "rgb565": "0x0000"
+      },
+      "commands": [
+        {
+          "op": "set_combiner",
+          "value": "0x7670767076737673"
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "sliver",
+          "vertices": [
+            {
+              "x": 208,
+              "y": 160,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 656,
+              "y": 160,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 432,
+              "y": 176,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "degenerate_collinear",
+          "vertices": [
+            {
+              "x": 1120,
+              "y": 192,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1264,
+              "y": 192,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1408,
+              "y": 192,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "degenerate_coincident",
+          "vertices": [
+            {
+              "x": 1120,
+              "y": 192,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1120,
+              "y": 192,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1264,
+              "y": 192,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "shared_edge",
+          "vertices": [
+            {
+              "x": 2080,
+              "y": 160,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2208,
+              "y": 160,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2080,
+              "y": 288,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "shared_edge",
+          "vertices": [
+            {
+              "x": 2208,
+              "y": 160,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2208,
+              "y": 288,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2080,
+              "y": 288,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "subpixel",
+          "vertices": [
+            {
+              "x": 3126,
+              "y": 216,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 3238,
+              "y": 216,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 3126,
+              "y": 328,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "winding_ccw",
+          "vertices": [
+            {
+              "x": 4080,
+              "y": 224,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 4272,
+              "y": 224,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 4080,
+              "y": 416,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "winding_cw",
+          "vertices": [
+            {
+              "x": 4272,
+              "y": 416,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x00ff00ff"
+            },
+            {
+              "x": 4272,
+              "y": 224,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x00ff00ff"
+            },
+            {
+              "x": 4080,
+              "y": 416,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x00ff00ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "screen_edge_crossing",
+          "vertices": [
+            {
+              "x": 5008,
+              "y": 3760,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 5376,
+              "y": 3760,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 5008,
+              "y": 4000,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "screen_edge_outside",
+          "vertices": [
+            {
+              "x": 5280,
+              "y": 3888,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 8176,
+              "y": 3888,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 5280,
+              "y": 4080,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x0000000000006019"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "equal_depth_base",
+          "vertices": [
+            {
+              "x": 1200,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1360,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1200,
+              "y": 1072,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "equal_depth_3",
+          "vertices": [
+            {
+              "x": 1200,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 1360,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 1200,
+              "y": 1072,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x0000000000006019"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "equal_depth_base",
+          "vertices": [
+            {
+              "x": 1472,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1632,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1472,
+              "y": 1072,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000401d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "equal_depth_2",
+          "vertices": [
+            {
+              "x": 1472,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 1632,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 1472,
+              "y": 1072,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x0000000000006019"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "equal_depth_base",
+          "vertices": [
+            {
+              "x": 1744,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1904,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 1744,
+              "y": 1072,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000801d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "equal_depth_4",
+          "vertices": [
+            {
+              "x": 1744,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 1904,
+              "y": 912,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 1744,
+              "y": 1072,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "occlusion_base",
+          "vertices": [
+            {
+              "x": 2176,
+              "y": 912,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2416,
+              "y": 912,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2176,
+              "y": 1152,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "occlusion_overlap",
+          "vertices": [
+            {
+              "x": 2176,
+              "y": 912,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2416,
+              "y": 912,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2176,
+              "y": 1152,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "occlusion_base",
+          "vertices": [
+            {
+              "x": 2448,
+              "y": 912,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2688,
+              "y": 912,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2448,
+              "y": 1152,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "occlusion_overlap",
+          "vertices": [
+            {
+              "x": 2448,
+              "y": 912,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2688,
+              "y": 912,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2448,
+              "y": 1152,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "occlusion_base",
+          "vertices": [
+            {
+              "x": 2720,
+              "y": 912,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2960,
+              "y": 912,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            },
+            {
+              "x": 2720,
+              "y": 1152,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xff0000ff"
+            }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "occlusion_overlap",
+          "vertices": [
+            {
+              "x": 2720,
+              "y": 912,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2960,
+              "y": 912,
+              "z": 8000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 2720,
+              "y": 1152,
+              "z": 16000,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "set_texture",
+          "value": "0x00000c0000004401"
+        },
+        {
+          "op": "set_combiner",
+          "value": "0x7670767073717371"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "textured_checker",
+          "vertices": [
+            {
+              "x": 3152,
+              "y": 960,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0xffffffff"
+            },
+            {
+              "x": 3360,
+              "y": 960,
+              "z": 8192,
+              "q": 32768,
+              "s": 3840,
+              "t": 0,
+              "rgba": "0xffffffff"
+            },
+            {
+              "x": 3152,
+              "y": 1168,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 3840,
+              "rgba": "0xffffffff"
+            }
+          ]
+        },
+        {
+          "op": "set_texture",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "set_combiner",
+          "value": "0x7670967076737673"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "textured_blend_add_dest",
+          "vertices": [
+            {
+              "x": 3152,
+              "y": 960,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 3360,
+              "y": 960,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            },
+            {
+              "x": 3152,
+              "y": 1168,
+              "z": 8192,
+              "q": 32768,
+              "s": 0,
+              "t": 0,
+              "rgba": "0x0000ffff"
+            }
+          ]
+        },
+        {
+          "op": "set_combiner",
+          "value": "0x7670767076737673"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "present"
+        }
+      ]
+    }
+  ]
+}

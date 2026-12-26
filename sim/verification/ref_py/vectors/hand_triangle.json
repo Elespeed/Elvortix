@@ -1,0 +1,17 @@
+{
+  "description": "Triangle (0,0), (2,0), (0,2), inclusive edges. z(x,y) = 1 + x/2 + y. All six pixels are red, all other pixels remain black with zero depth.",
+  "covered_pixels": 6,
+  "pixels_xy_z_rgb565": [
+    [0, 0, "1", 63488],
+    [1, 0, "3/2", 63488],
+    [2, 0, "2", 63488],
+    [0, 1, "2", 63488],
+    [1, 1, "5/2", 63488],
+    [0, 2, "3", 63488]
+  ],
+  "crc32": {
+    "rgb565": "0x8c09710c",
+    "z16": "0xbdf76c81",
+    "rgb332": "0xdba25757"
+  }
+}
