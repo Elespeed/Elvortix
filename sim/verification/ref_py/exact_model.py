@@ -14,6 +14,9 @@ WIDTH, HEIGHT = 320, 240
 PIXELS = WIDTH * HEIGHT
 RTL = "rtl_truncated_inclusive"
 Q12 = "q12_4_exact"
+DITHER_EN = 1 << 10
+TEXTURE_WRAP_MASK = 0xf << 16
+CHECKER_SIZE = 16
 BAYER = (0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)
 PALETTE = ((128, 0, 0), (0, 128, 0), (0, 0, 128), (128, 128, 128))
 
@@ -68,7 +71,19 @@ def scanout(rgb):
     return b"".join(rows)
 
 
-def shade(vertices, weights, combiner, phase, dest, mode, x, y):
+def wrap_texel(coord, mode):
+    if mode == 1:
+        # 对应有符号 Q4.12 输入，表观纹素坐标保留八位。
+        coord = (coord + 8 * CHECKER_SIZE) % (16 * CHECKER_SIZE) - 8 * CHECKER_SIZE
+        return min(CHECKER_SIZE - 1, max(0, coord))
+    if mode == 2:
+        period = 2 * CHECKER_SIZE
+        coord %= period
+        return min(coord, period - 1 - coord)
+    return coord % CHECKER_SIZE
+
+
+def shade(vertices, weights, combiner, phase, dest, mode, x, y, wraps=(0, 0)):
     def interpolate(field):
         return sum(w * v[field] for w, v in zip(weights, vertices))
 
@@ -78,17 +93,23 @@ def shade(vertices, weights, combiner, phase, dest, mode, x, y):
         q = interpolate(3)
         if not q:
             raise ValueError("perspective texture requires positive interpolated Q")
-        u, v = ((128 * interpolate(field) // q) % 16 for field in (4, 5))
+        u, v = (wrap_texel(128 * interpolate(field) // q, wrap)
+                for field, wrap in zip((4, 5), wraps))
         index = ((u >> 1) ^ (v >> 1) ^ phase) & 1
         texel = PALETTE[((u & 1) * 2 + (v & 1) + index) & 3]
         color = [a * b / 128 for a, b in zip(color, texel)]
     elif combiner == ADD_DEST:
         color = [a + b for a, b in zip(color, promote(dest))]
-    if mode & 32:
+    if mode & (DITHER_EN | 32):
         offset = BAYER[(y % 4) * 4 + x % 4]
         color = [c + offset // divisor for c, divisor in zip(color, (4, 8, 4))]
-    r, g, b = (int(min(128, max(0, c)) * limit / 128)
-               for c, limit in zip(color, (31, 63, 31)))
+    if mode & DITHER_EN:
+        # 将色道截断到 Q4.7，再转换为四舍五入的 UNORM8 并截取高位。
+        r, g, b = (((int(min(128, max(0, c))) * 255 + 64) >> 7) >> shift
+                   for c, shift in zip(color, (3, 2, 3)))
+    else:
+        r, g, b = (int(min(128, max(0, c)) * limit / 128)
+                   for c, limit in zip(color, (31, 63, 31)))
     return r << 11 | g << 5 | b
 
 
@@ -140,6 +161,7 @@ def render_scene(scene, boundary_mode=RTL, *, _shared_tie_variant=False):
     color_pages = [[0] * PIXELS for _ in range(2)]
     depth = [Fraction(0)] * PIXELS
     page, mode, combiner, texture = 1, 0, SOLID, 0
+    wraps = (0, 0)
     frames = []
     for frame in scene["frames"]:
         coverage = bytearray(PIXELS)
@@ -156,7 +178,7 @@ def render_scene(scene, boundary_mode=RTL, *, _shared_tie_variant=False):
             op = command["op"]
             if op == "set_render_mode":
                 mode = number(command["value"])
-                if mode & ~(0xe000 | 0x3d) or not mode & 1:
+                if mode & ~(0xe000 | 0x3d | DITHER_EN) or not mode & 1:
                     raise ValueError("unsupported render mode")
             elif op == "set_combiner":
                 combiner = number(command["value"])
@@ -164,7 +186,9 @@ def render_scene(scene, boundary_mode=RTL, *, _shared_tie_variant=False):
                     raise ValueError("unsupported combiner")
             elif op == "set_texture":
                 texture = number(command["value"])
-                if texture not in (0, CHECKER):
+                wraps = (texture >> 16 & 3, texture >> 18 & 3)
+                texture &= ~TEXTURE_WRAP_MASK
+                if texture not in (0, CHECKER) or 3 in wraps or (not texture and any(wraps)):
                     raise ValueError("unsupported texture config")
             elif op == "draw_triangle":
                 if not mode:
@@ -184,7 +208,7 @@ def render_scene(scene, boundary_mode=RTL, *, _shared_tie_variant=False):
                     if mode & 8:
                         depth[i] = z
                     if mode & 16:
-                        rgb[i] = shade(vertices, weights, combiner, phase, rgb[i], mode, x, y)
+                        rgb[i] = shade(vertices, weights, combiner, phase, rgb[i], mode, x, y, wraps)
             elif op in ("present", "check_surface"):
                 frames.append(Frame(frame["frame_id"], page, bytes(coverage), tuple(depth),
                                     tuple(rgb), scanout(rgb) if op == "present"
