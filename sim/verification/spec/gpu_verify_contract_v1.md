@@ -103,3 +103,11 @@
   - `CHECK_SURFACE <frame_id>`
   - `PRESENT <frame_id> <check_video_0_1>`
   - `INJECT_NEG <kind> <arg0> <arg1>`（仅受控负例使用：`PIXEL_FLIP` / `BAD_MMIO` / `BAD_CMD` / `BAD_Z_MODE` / `AXI_STALL`）
+
+## R2 裁决：PD-05（DEFECT-02）
+
+主机顶点 `ST` 按 `{32'b0, S[15:0], T[15:0]}` 打包。`rasterizer.sv` 分别从高、低半字取 S、T，`raster_edge_walk.sv` 完成透视除法后输出 `{U[31:16], V[15:0]}`。R2 修复 `pico_gs_core_top.sv`，使像素流水线接收 `frag_u0=rast_frag_uv0[31:16]` 和 `frag_v0=rast_frag_uv0[15:0]`。
+
+纹理采样将包裹后的 U、V 各右移一位作为索引块坐标。U 选择块内列和字节通道，V 选择块内行。调色板象限使用 `{V[0], U[0]}`，与 C++ 定点模型的 `2*(v&1)+(u&1)` 一致。
+
+`gpu_subsystem_frame_tb.sv` 的期望来自顶点 S/T/Q 插值得出的 U/V、按 U 列 V 行上传的棋盘纹理及同一象限编码。R2 用独立的非对称索引纹理与手算 RGB565 锚点验证方向，并与 C++ 定点模型逐帧比对。

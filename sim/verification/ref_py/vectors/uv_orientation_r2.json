@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scene_id": "uv_orientation_r2",
+  "texture": {
+    "index_rows": [[1, 2, 0, 0], [3, 4, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    "palette_rgba_vu": [
+      ["0x000000ff", "0x000000ff", "0x000000ff", "0x000000ff"],
+      ["0xff0000ff", "0x00ff00ff", "0x0000ffff", "0xffffffff"],
+      ["0x00ff00ff", "0x0000ffff", "0xffffffff", "0xff0000ff"],
+      ["0x0000ffff", "0xffffffff", "0xff0000ff", "0x00ff00ff"],
+      ["0xffffffff", "0xff0000ff", "0x00ff00ff", "0x0000ffff"]
+    ]
+  },
+  "anchors": [
+    {"name": "equal_even", "xy": [9, 21], "uv": [0, 0], "rgb565": "0xf800", "swapped_rgb565": "0xf800"},
+    {"name": "u_only_quadrant", "xy": [25, 21], "uv": [1, 0], "rgb565": "0x07e0", "swapped_rgb565": "0x001f"},
+    {"name": "u_only_index", "xy": [41, 21], "uv": [2, 0], "rgb565": "0x07e0", "swapped_rgb565": "0x001f"},
+    {"name": "v_only_quadrant", "xy": [57, 21], "uv": [0, 1], "rgb565": "0x001f", "swapped_rgb565": "0x07e0"},
+    {"name": "v_only_index", "xy": [73, 21], "uv": [0, 2], "rgb565": "0x001f", "swapped_rgb565": "0x07e0"},
+    {"name": "asymmetric_index_and_quadrant", "xy": [89, 21], "uv": [2, 1], "rgb565": "0xffff", "swapped_rgb565": "0xffff"},
+    {"name": "asymmetric_u_odd", "xy": [105, 21], "uv": [3, 0], "rgb565": "0x001f", "swapped_rgb565": "0xf800"},
+    {"name": "asymmetric_both_odd", "xy": [121, 21], "uv": [3, 1], "rgb565": "0xf800", "swapped_rgb565": "0x07e0"},
+    {"name": "equal_odd", "xy": [137, 21], "uv": [3, 3], "rgb565": "0x001f", "swapped_rgb565": "0x001f"}
+  ]
+}

@@ -210,7 +210,8 @@ module gpu_subsystem_frame_tb;
                     v = int'(128*t/q) & 15;
                     index = checker_index(u, v);
                     checker_seen[index] = 1;
-                    color = PAINT[(((u & 1)*2 + (v & 1)) + index) & 3];
+                    // PD-05：S 对应 U、T 对应 V，调色板象限按 {V[0], U[0]} 编号。
+                    color = PAINT[(((v & 1)*2 + (u & 1)) + index) & 3];
                 end
                 // 此向量将全强度蓝叠加到 RGB565 目的色，蓝通道饱和。
                 if (shape.add_blue) color = ref_color[page][i] | 16'h001f;
@@ -245,7 +246,8 @@ module gpu_subsystem_frame_tb;
                 offset = word_id*8+lane;
                 x = (offset/16 % 2)*4 + offset%4;
                 y = (offset/32)*4 + (offset/4)%4;
-                data[lane*8 +: 8] = 8'(checker_index(2*y, 2*x)+1);
+                // PD-05：索引块内 x 对应 U，y 对应 V。
+                data[lane*8 +: 8] = 8'(checker_index(2*x, 2*y)+1);
             end
             command(RAW, MEM_DATA, data);
         end
