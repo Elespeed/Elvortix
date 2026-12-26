@@ -1,0 +1,12 @@
+../../../rtl/gpu_pico/pkg/fp_types_pkg.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_attr_accum.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_deriv.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_dsp_mul.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_edge_walk.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_hiz_meta.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_recip_area.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_recip_q.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_setup_fifo.sv
+../../../rtl/gpu_pico/components/rasterizer/src/raster_shift_mul_47x11.sv
+../../../rtl/gpu_pico/components/rasterizer/src/rasterizer.sv
+../../../sim/test/gpu_pico/unit/tb_rasterizer.sv

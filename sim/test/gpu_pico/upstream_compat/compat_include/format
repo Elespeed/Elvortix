@@ -1,0 +1,114 @@
+#pragma once
+// 供 GCC 11.4.0 编译上游 pico-gs rtl/tb/harness.cpp 的轻量 C++20 <format> 兼容头。
+// 仅实现上游 harness 使用的格式化说明符（{}, {:x}, {:X}, {:02x}, {:04X}, {:06X} 等）。
+#include <cstdint>
+#include <iomanip>
+#include <ios>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+#include <type_traits>
+
+namespace std {
+
+namespace detail_fmt {
+
+template <typename T>
+inline void format_one(std::ostringstream& os, std::string_view spec, const T& val) {
+    if (spec.empty()) {
+        if constexpr (std::is_same_v<std::decay_t<T>, uint8_t> || std::is_same_v<std::decay_t<T>, int8_t>) {
+            os << static_cast<int>(val);
+        } else {
+            os << val;
+        }
+        return;
+    }
+    auto flags = os.flags();
+    auto fill = os.fill();
+    char type = spec.back();
+    std::string_view body = spec;
+    if (type == 'x' || type == 'X' || type == 'd' || type == 'u' || type == 'o' || type == 's') {
+        body = spec.substr(0, spec.size() - 1);
+    } else {
+        type = 0;
+    }
+    if (!body.empty() && body.front() == '0') {
+        os << std::setfill('0');
+        body.remove_prefix(1);
+    }
+    int width = 0;
+    for (char c : body) {
+        if (c >= '0' && c <= '9') {
+            width = width * 10 + (c - '0');
+        }
+    }
+    if (width > 0) os << std::setw(width);
+    if (type == 'x') os << std::hex << std::nouppercase;
+    else if (type == 'X') os << std::hex << std::uppercase;
+    else if (type == 'o') os << std::oct;
+    else if (type == 'd' || type == 'u') os << std::dec;
+
+    if constexpr (std::is_same_v<std::decay_t<T>, uint8_t>) {
+        os << static_cast<unsigned int>(val);
+    } else if constexpr (std::is_same_v<std::decay_t<T>, int8_t>) {
+        os << static_cast<int>(val);
+    } else {
+        os << val;
+    }
+    os.flags(flags);
+    os.fill(fill);
+}
+
+inline void format_impl(std::ostringstream& os, std::string_view fmt) {
+    for (size_t i = 0; i < fmt.size(); ++i) {
+        if (fmt[i] == '{' && i + 1 < fmt.size() && fmt[i + 1] == '{') {
+            os << '{'; ++i;
+        } else if (fmt[i] == '}' && i + 1 < fmt.size() && fmt[i + 1] == '}') {
+            os << '}'; ++i;
+        } else {
+            os << fmt[i];
+        }
+    }
+}
+
+template <typename T, typename... Args>
+inline void format_impl(std::ostringstream& os, std::string_view fmt, const T& first, const Args&... rest) {
+    for (size_t i = 0; i < fmt.size(); ++i) {
+        if (fmt[i] == '{') {
+            if (i + 1 < fmt.size() && fmt[i + 1] == '{') {
+                os << '{'; ++i;
+                continue;
+            }
+            size_t close = fmt.find('}', i + 1);
+            if (close == std::string_view::npos) {
+                os << fmt.substr(i);
+                return;
+            }
+            std::string_view inner = fmt.substr(i + 1, close - i - 1);
+            std::string_view spec;
+            size_t colon = inner.find(':');
+            if (colon != std::string_view::npos) {
+                spec = inner.substr(colon + 1);
+            }
+            format_one(os, spec, first);
+            format_impl(os, fmt.substr(close + 1), rest...);
+            return;
+        } else if (fmt[i] == '}' && i + 1 < fmt.size() && fmt[i + 1] == '}') {
+            os << '}'; ++i;
+        } else {
+            os << fmt[i];
+        }
+    }
+}
+
+} // namespace detail_fmt
+
+template <typename... Args>
+inline std::string format(std::string_view fmt, const Args&... args) {
+    std::ostringstream os;
+    detail_fmt::format_impl(os, fmt, args...);
+    return os.str();
+}
+
+} // namespace std

@@ -1,0 +1,1 @@
+-f rtl/gpu_pico/pico_gs_core.f

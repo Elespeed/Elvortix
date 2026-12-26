@@ -1,0 +1,52 @@
+--- a/rtl/tb/harness.cpp
++++ b/rtl/tb/harness.cpp
+@@ -1,3 +1,4 @@
++#include <fstream>
+ // Spec-ref: unit_011_texture_sampler.md
+ // Spec-ref: unit_011.03_index_cache.md
+ // Spec-ref: unit_011.06_palette_lut.md
+@@ -1099,7 +1100,7 @@
+             // SDRAM byte address = {z_base[14:0], 9'b0}
+             uint32_t z_base_byte = (z_base_field & 0x7FFF) << 9;
+ 
+-            constexpr int NUM_SETS = 128;
++            constexpr int NUM_SETS = 32;
+             constexpr int NUM_WAYS = 4;
+             constexpr int PIXELS_PER_TILE = 16;
+             int flushed = 0;
+@@ -1107,7 +1108,7 @@
+             for (int set = 0; set < NUM_SETS; set++) {
+                 for (int way = 0; way < NUM_WAYS; way++) {
+                     bool valid = false, dirty = false;
+-                    uint8_t tag = 0;
++                    uint16_t tag = 0;
+                     switch (way) {
+                         case 0: valid = valid_w0[set]; dirty = dirty_w0[set]; tag = tag0_mem[set]; break;
+                         case 1: valid = valid_w1[set]; dirty = dirty_w1[set]; tag = tag1_mem[set]; break;
+@@ -1117,10 +1118,10 @@
+                     if (!valid) continue;
+ 
+                     // Reconstruct 14-bit tile_idx = {tag[6:0], set[6:0]}
+-                    uint32_t tile_idx = (static_cast<uint32_t>(tag & 0x7F) << 7) | (set & 0x7F);
++                    uint32_t tile_idx = (static_cast<uint32_t>(tag & 0x1FF) << 5) | (set & 0x1F);
+ 
+                     // BRAM address: {way[1:0], set[6:0], pixel_off[3:0]}
+-                    int bram_base = (way << 11) | (set << 4);
++                    int bram_base = (way << 9) | (set << 4);
+ 
+                     // SDRAM byte address for this tile: base + tile_idx * 32
+                     uint32_t tile_base_byte = z_base_byte + (tile_idx << 5);
+@@ -1145,6 +1146,13 @@
+         uint32_t z_base_word = static_cast<uint32_t>(((fb_config >> 16) & 0xFFFF) << 9);
+         auto zbuf = extract_framebuffer(sdram, z_base_word, FB_WIDTH_LOG2, fb_height);
+ 
++        std::ofstream z16(zbuf_file + ".z16", std::ios::binary);
++        for (auto value : zbuf) {
++            z16.put(static_cast<char>(value & 0xff));
++            z16.put(static_cast<char>(value >> 8));
++        }
++        if (!z16) return 1;
++
+         // Convert 16-bit Z values to auto-ranged grayscale for PNG.
+         // Matches the DT's approach: find min/max non-zero z, then linearly
+         // map [z_min, z_max] to [1, 255] grayscale.  z=0 (cleared) maps to black.
