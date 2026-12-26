@@ -55,20 +55,18 @@ def generate_cases():
             (2, "mirror", (1, 0, 0, 15, 15, 14)),
         ):
             wraps = (mode, 0) if axis == "u" else (0, mode)
-            # 固定轴是 0。活动轴的 15 位于索引 2，取右上或左下象限。
+            # 固定轴是 0。活动轴的 15 位于索引 2，按 PD-05 象限 {v[0], u[0]} 选择调色板。
             palette = {0: 0xf800, 1: 0x07e0 if axis == "u" else 0x001f,
                        14: 0x07e0, 15: 0x001f if axis == "u" else 0xffff}
-            exact_palette = {0: 0xf800, 1: 0x001f if axis == "u" else 0x07e0,
-                             14: 0x07e0, 15: 0xffff if axis == "u" else 0x001f}
             anchors = [anchor(8 + 12 * i, 8, palette[texel],
                               f"{axis}: {raw} -> {texel}",
-                              exact_palette[texel] if mode == 0 else None)
+                              palette[texel])
                        for i, (raw, texel) in enumerate(zip(apparent, wrapped))]
             cases.append(scene_case(
                 f"tex_{axis}_{name}", "tex_boundary", f"tex_{axis}",
                 dict(axis=axis, apparent_texels=list(apparent), wrap_u=wraps[0], wrap_v=wraps[1]),
                 anchors, samples, wraps=wraps,
-                exact_model_error="unsupported texture config" if mode else None,
+                exact_model_error=None,
             ))
 
     # Bayer 0 保留量化结果，Bayer 8 加 (2,1,2)；黑色和白色覆盖两端。
@@ -77,12 +75,12 @@ def generate_cases():
         cases.append(scene_case(
             f"dither_{'on' if enabled else 'off'}", "dither_boundary", "dither",
             dict(dither_en=int(enabled), rgba=list(colors), register_bit=10),
-            [anchor(8, 8, 0, "Bayer 0", None if enabled else 0),
-             anchor(9, 8, 0x0821 if enabled else 0, "Bayer 8 crosses RGB565 thresholds", None if enabled else 0),
-             anchor(21, 8, 0, "Bayer 8 keeps black in the lowest bin", None if enabled else 0),
-             anchor(33, 8, 0xffff, "Bayer 8 saturates white", None if enabled else 0xffff)],
+            [anchor(8, 8, 0, "Bayer 0", 0),
+             anchor(9, 8, 0x0821 if enabled else 0, "Bayer 8 crosses RGB565 thresholds", 0x0821 if enabled else 0),
+             anchor(21, 8, 0, "Bayer 8 keeps black in the lowest bin", 0),
+             anchor(33, 8, 0xffff, "Bayer 8 saturates white", 0xffff)],
             [(0, 0, rgba) for rgba in colors], textured=False, dither=enabled,
-            exact_model_error="unsupported render mode" if enabled else None,
+            exact_model_error=None,
         ))
 
     # UQ1.15 的最小正数编码为 1，前三个正编码均将倒数饱和到 0x1ffff。

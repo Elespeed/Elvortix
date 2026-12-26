@@ -96,7 +96,8 @@ def shade(vertices, weights, combiner, phase, dest, mode, x, y, wraps=(0, 0)):
         u, v = (wrap_texel(128 * interpolate(field) // q, wrap)
                 for field, wrap in zip((4, 5), wraps))
         index = ((u >> 1) ^ (v >> 1) ^ phase) & 1
-        texel = PALETTE[((u & 1) * 2 + (v & 1) + index) & 3]
+        # PD-05：纹理象限按 {v[0], u[0]} 编码，与 RTL/C++ 正向语义一致。
+        texel = PALETTE[((v & 1) * 2 + (u & 1) + index) & 3]
         color = [a * b / 128 for a, b in zip(color, texel)]
     elif combiner == ADD_DEST:
         color = [a + b for a, b in zip(color, promote(dest))]

@@ -33,7 +33,7 @@
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: -1 -> 15",
-          "exact_rgb565": 65535
+          "exact_rgb565": 31
         },
         {
           "x": 32,
@@ -47,7 +47,7 @@
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: 15 -> 15",
-          "exact_rgb565": 65535
+          "exact_rgb565": 31
         },
         {
           "x": 56,
@@ -61,7 +61,7 @@
           "y": 8,
           "cpp_rgb565": 2016,
           "behavior": "u: 17 -> 1",
-          "exact_rgb565": 31
+          "exact_rgb565": 2016
         }
       ],
       "exact_model_error": null,
@@ -339,45 +339,45 @@
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "u: -2 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 20,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "u: -1 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 32,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "u: 0 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 44,
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: 15 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 31
         },
         {
           "x": 56,
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: 16 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 31
         },
         {
           "x": 68,
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: 17 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 31
         }
       ],
-      "exact_model_error": "unsupported texture config",
+      "exact_model_error": null,
       "scene": {
         "schema_version": 1,
         "scene_id": "tex_u_clamp",
@@ -652,45 +652,45 @@
           "y": 8,
           "cpp_rgb565": 2016,
           "behavior": "u: -2 -> 1",
-          "exact_rgb565": null
+          "exact_rgb565": 2016
         },
         {
           "x": 20,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "u: -1 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 32,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "u: 0 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 44,
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: 15 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 31
         },
         {
           "x": 56,
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "u: 16 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 31
         },
         {
           "x": 68,
           "y": 8,
           "cpp_rgb565": 2016,
           "behavior": "u: 17 -> 14",
-          "exact_rgb565": null
+          "exact_rgb565": 2016
         }
       ],
-      "exact_model_error": "unsupported texture config",
+      "exact_model_error": null,
       "scene": {
         "schema_version": 1,
         "scene_id": "tex_u_mirror",
@@ -972,7 +972,7 @@
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: -1 -> 15",
-          "exact_rgb565": 31
+          "exact_rgb565": 65535
         },
         {
           "x": 32,
@@ -986,7 +986,7 @@
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: 15 -> 15",
-          "exact_rgb565": 31
+          "exact_rgb565": 65535
         },
         {
           "x": 56,
@@ -1000,7 +1000,7 @@
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "v: 17 -> 1",
-          "exact_rgb565": 2016
+          "exact_rgb565": 31
         }
       ],
       "exact_model_error": null,
@@ -1278,45 +1278,45 @@
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "v: -2 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 20,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "v: -1 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 32,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "v: 0 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 44,
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: 15 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 65535
         },
         {
           "x": 56,
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: 16 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 65535
         },
         {
           "x": 68,
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: 17 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 65535
         }
       ],
-      "exact_model_error": "unsupported texture config",
+      "exact_model_error": null,
       "scene": {
         "schema_version": 1,
         "scene_id": "tex_v_clamp",
@@ -1591,45 +1591,45 @@
           "y": 8,
           "cpp_rgb565": 31,
           "behavior": "v: -2 -> 1",
-          "exact_rgb565": null
+          "exact_rgb565": 31
         },
         {
           "x": 20,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "v: -1 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 32,
           "y": 8,
           "cpp_rgb565": 63488,
           "behavior": "v: 0 -> 0",
-          "exact_rgb565": null
+          "exact_rgb565": 63488
         },
         {
           "x": 44,
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: 15 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 65535
         },
         {
           "x": 56,
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "v: 16 -> 15",
-          "exact_rgb565": null
+          "exact_rgb565": 65535
         },
         {
           "x": 68,
           "y": 8,
           "cpp_rgb565": 2016,
           "behavior": "v: 17 -> 14",
-          "exact_rgb565": null
+          "exact_rgb565": 2016
         }
       ],
-      "exact_model_error": "unsupported texture config",
+      "exact_model_error": null,
       "scene": {
         "schema_version": 1,
         "scene_id": "tex_v_mirror",
@@ -2090,31 +2090,31 @@
           "y": 8,
           "cpp_rgb565": 0,
           "behavior": "Bayer 0",
-          "exact_rgb565": null
+          "exact_rgb565": 0
         },
         {
           "x": 9,
           "y": 8,
           "cpp_rgb565": 2081,
           "behavior": "Bayer 8 crosses RGB565 thresholds",
-          "exact_rgb565": null
+          "exact_rgb565": 2081
         },
         {
           "x": 21,
           "y": 8,
           "cpp_rgb565": 0,
           "behavior": "Bayer 8 keeps black in the lowest bin",
-          "exact_rgb565": null
+          "exact_rgb565": 0
         },
         {
           "x": 33,
           "y": 8,
           "cpp_rgb565": 65535,
           "behavior": "Bayer 8 saturates white",
-          "exact_rgb565": null
+          "exact_rgb565": 65535
         }
       ],
-      "exact_model_error": "unsupported render mode",
+      "exact_model_error": null,
       "scene": {
         "schema_version": 1,
         "scene_id": "dither_on",

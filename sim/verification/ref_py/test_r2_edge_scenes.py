@@ -59,14 +59,6 @@ class R2EdgeTests(unittest.TestCase):
                         self.assertEqual(tag, "hw_reachable")
 
     def test_exact_model(self):
-        # 清单保留原始模型的预期错误，新增路径的手算颜色在此补齐。
-        exact_colors = {
-            "tex_u_clamp": (0xf800, 0xf800, 0xf800, 0xffff, 0xffff, 0xffff),
-            "tex_u_mirror": (0x001f, 0xf800, 0xf800, 0xffff, 0xffff, 0x07e0),
-            "tex_v_clamp": (0xf800, 0xf800, 0xf800, 0x001f, 0x001f, 0x001f),
-            "tex_v_mirror": (0x07e0, 0xf800, 0xf800, 0x001f, 0x001f, 0x07e0),
-            "dither_on": (0, 0x0821, 0, 0xffff),
-        }
         reachable = [case for case in CASES if case["reachability"] == "hw_reachable"]
         self.assertEqual(len(reachable), 12)
         self.assertEqual(sum(len(case["hand_anchors"]) for case in reachable), 48)
@@ -74,12 +66,10 @@ class R2EdgeTests(unittest.TestCase):
             case_id = case["case_id"]
             with self.subTest(case=case_id):
                 frame, = render_scene(case["scene"])
-                anchors = case["hand_anchors"]
-                expected = exact_colors.get(case_id, tuple(p["exact_rgb565"] for p in anchors))
-                for point, rgb565 in zip(anchors, expected, strict=True):
+                for point in case["hand_anchors"]:
                     index = point["y"] * WIDTH + point["x"]
                     self.assertEqual(frame.coverage[index], 1, point)
-                    self.assertEqual(frame.rgb565[index], rgb565, point)
+                    self.assertEqual(frame.rgb565[index], point["exact_rgb565"], point)
 
     def test_cpp_hand_anchors(self):
         # 在临时目录构建和运行，避免在工作树产生二进制产物。
