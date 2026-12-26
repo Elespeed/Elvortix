@@ -23,3 +23,94 @@ filelists = ["fpga/verilator/filelist/tb_sketch_soc_smoke_tb.f"]
 build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal", "+define+VERILATOR_BUILD"]
 run_args = ["+DVI_OUT_DIR=."]
 reporter = "exit_code"
+
+[targets.pico_gs_tag_bram_smoke]
+top = "tb_tag_bram"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_tag_bram.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_early_z_smoke]
+top = "tb_early_z"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_early_z.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_zbuf_uninit_smoke]
+top = "tb_zbuf_uninit"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_zbuf_uninit.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_color_tile_cache_smoke]
+top = "tb_color_tile_cache"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_color_tile_cache.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_dither_smoke]
+top = "tb_dither"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_dither.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.pico_gs_rasterizer_smoke]
+top = "tb_rasterizer"
+filelists = ["fpga/verilator/filelist/tb_pico_gs_rasterizer.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+
+# GPU Rearchitecture Task 03: 标准主机接口、真实 BRAM 显存与自动帧级验证目标
+[targets.gpu_subsystem_vram]
+top = "gpu_subsystem_vram_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_vram_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+reporter = "exit_code"
+
+[targets.gpu_subsystem_axi]
+top = "gpu_subsystem_axi_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_axi_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+
+[targets.gpu_subsystem_frame_sync]
+top = "gpu_subsystem_frame_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_frame_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+run_timeout = 300
+
+[targets.gpu_subsystem_frame_async]
+top = "gpu_subsystem_frame_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_subsystem_frame_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+run_args = ["+ASYNC_CLOCKS"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+run_timeout = 300
+
+[targets.gpu_verify_smoke]
+top = "gpu_verify_tb"
+filelists = ["fpga/verilator/filelist/tb_gpu_verify_tb.f"]
+build_args = ["-sv", "--timing", "-Wall", "-Wno-fatal"]
+runtime_files = [
+  "rtl/gpu_pico/components/rasterizer/recip_area_init.hex",
+  "rtl/gpu_pico/components/rasterizer/recip_q_init.hex",
+]
+reporter = "exit_code"
+run_timeout = 300
