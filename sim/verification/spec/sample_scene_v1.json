@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scene_id": "smoke_min_frame_v1",
+  "seed": 1,
+  "description": "Frozen minimal 1-frame GPU verification sample: clear -> solid CCW triangle + overlapping Z-test triangle -> flush -> present -> scanout check.",
+  "clock_mode": "sync",
+  "clock_cfg": {
+    "core_half_ns": 10.0,
+    "pixel_half_ns": 20.0,
+    "phase_ns": 0.0
+  },
+  "backpressure": {
+    "mode": "none",
+    "aw_delay": 0,
+    "w_delay": 0,
+    "b_stall": 0,
+    "r_stall": 0
+  },
+  "textures": [],
+  "frames": [
+    {
+      "frame_id": 1,
+      "check_video": true,
+      "clear": {
+        "color_en": true,
+        "z_en": true,
+        "rgb565": "0x10a2"
+      },
+      "commands": [
+        {
+          "op": "set_render_mode",
+          "value": "0x000000000000601d"
+        },
+        {
+          "op": "set_combiner",
+          "value": "0x7670767076737673"
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "tri_red_far",
+          "vertices": [
+            { "x": 32,  "y": 320, "z": 16384, "q": 32768, "s": 0, "t": 0, "rgba": "0xff0000ff" },
+            { "x": 288, "y": 320, "z": 16384, "q": 32768, "s": 0, "t": 0, "rgba": "0xff0000ff" },
+            { "x": 32,  "y": 576, "z": 16384, "q": 32768, "s": 0, "t": 0, "rgba": "0xff0000ff" }
+          ]
+        },
+        {
+          "op": "draw_triangle",
+          "tag": "tri_blue_near_overlap",
+          "vertices": [
+            { "x": 96,  "y": 320, "z": 32768, "q": 32768, "s": 0, "t": 0, "rgba": "0x0000ffff" },
+            { "x": 352, "y": 320, "z": 32768, "q": 32768, "s": 0, "t": 0, "rgba": "0x0000ffff" },
+            { "x": 96,  "y": 576, "z": 32768, "q": 32768, "s": 0, "t": 0, "rgba": "0x0000ffff" }
+          ]
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "present"
+        }
+      ]
+    }
+  ]
+}

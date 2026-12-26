@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scene_id": "smoke_min_frame_v1",
+  "seed": 1,
+  "producer": "example_template",
+  "status": "PASS",
+  "git_sha": "0000000000000000000000000000000000000000",
+  "clock_mode": "sync",
+  "protocol_checks": {
+    "total": 0,
+    "failures": 0,
+    "first_error": null
+  },
+  "frames": [
+    {
+      "frame_id": 1,
+      "page": 1,
+      "render_cycles": 0,
+      "rgb565_crc32": "0x00000000",
+      "z16_crc32": "0x00000000",
+      "rgb332_crc32": "0x00000000",
+      "rgb565_diff_count": 0,
+      "z16_diff_count": 0,
+      "rgb332_diff_count": 0,
+      "video_timing_diff_count": 0,
+      "first_diff": null,
+      "artifacts": {
+        "rgb565_bin": "frame_1_rgb565.bin",
+        "z16_bin": "frame_1_z16.bin",
+        "rgb332_bin": "frame_1_rgb332.bin"
+      }
+    }
+  ],
+  "first_diff_schema_example": {
+    "frame_id": 1,
+    "plane": "RGB565",
+    "x": 10,
+    "y": 20,
+    "got": "0x001f",
+    "expected": "0xf800",
+    "cmd_seq": 15
+  }
+}
