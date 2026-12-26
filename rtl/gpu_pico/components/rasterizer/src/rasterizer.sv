@@ -970,9 +970,10 @@ module rasterizer (
 
             S_RECIP_WAIT: begin
                 // Wait for raster_recip_area result (2-cycle BRAM latency).
-                // recip_area_valid_out goes high when the result is ready.
+                // recip_area_valid_out 与 recip_area_degenerate 仅在同拍拉高一周期；
+                // 零面积退化三角形需在当前拍直接返回 S_IDLE，避免进入 S_RECIP_DONE 后退化标志已回落而误写入 Setup FIFO。
                 if (recip_area_valid_out) begin
-                    next_setup_state = S_RECIP_DONE;
+                    next_setup_state = recip_area_degenerate ? S_IDLE : S_RECIP_DONE;
                 end
             end
 
