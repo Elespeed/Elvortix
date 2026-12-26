@@ -5,7 +5,8 @@ module gpu_scoreboard;
     string out_dir = ".", ref_dir, scene_id = "smoke_min_frame_v1";
     string git_sha = "0000000000000000000000000000000000000000";
     string error_text;
-    int seed;
+    localparam string HW_EVENTS_FILE = "hw_events.jsonl";
+    int seed, hw_events_fd;
     bit async_clocks, failed;
 
     function automatic string json_string(input string value);
@@ -102,27 +103,31 @@ module gpu_scoreboard;
                  frame.id, frame.page, frame.cmd_seq, frame.render_cycles, frame.rgb_crc, frame.z_crc,
                  frame.video_crc, frame.timing_diff);
         if (frame.timing_diff != 0) issue("video timing mismatch");
-        foreach (frames[i]) begin
-            if (frames[i].id == frame.id) begin
-                frames[i] = frame;
-                return;
-            end
-        end
         frames.push_back(frame);
+    endtask
+
+    task automatic open_hw_events;
+        hw_events_fd = $fopen({out_dir, "/", HW_EVENTS_FILE}, "w");
+        if (!hw_events_fd) issue({"cannot write ", HW_EVENTS_FILE});
     endtask
 
     task automatic finish_result(input longint unsigned checks, failures, input string protocol_error);
         int fd;
         gpu_frame_meta_t f;
+        string clock_mode;
+        if (async_clocks) clock_mode = "async";
+        else clock_mode = "sync";
+        if (hw_events_fd) $fclose(hw_events_fd);
         fd = $fopen({out_dir, "/result.json"}, "w");
         if (!fd) $fatal(1, "cannot open %s/result.json", out_dir);
         $fwrite(fd, "{\n  \"schema_version\": 1,\n  \"scene_id\": %s,\n  \"seed\": %0d,\n",
                      json_string(scene_id), seed);
         $fwrite(fd, "  \"producer\": \"sv\",\n  \"status\": \"%s\",\n  \"git_sha\": %s,\n  \"clock_mode\": \"%s\",\n",
                      failed || failures != 0 ? "FAIL" : "PASS", json_string(git_sha),
-                     async_clocks ? "async" : "sync");
+                     clock_mode);
         $fwrite(fd, "  \"protocol_checks\": {\"total\": %0d, \"failures\": %0d, \"first_error\": %s},\n",
                      checks, failures, protocol_error == "" ? "null" : json_string(protocol_error));
+        $fwrite(fd, "  \"hw_events_file\": \"%s\",\n", HW_EVENTS_FILE);
         if (error_text != "") $fwrite(fd, "  \"error\": %s,\n", json_string(error_text));
         $fwrite(fd, "  \"frames\": [");
         foreach (frames[i]) begin

@@ -7,7 +7,7 @@ package gpu_verify_pkg;
         DATA_LO = 'h10, DATA_HI = 'h14, COMMIT = 'h18,
         ACCEPT_SEQ = 'h1c, CMD_SEQ = 'h20, FRAME_SEQ = 'h30, PRESENT_SEQ = 'h34;
     localparam logic [3:0] RAW = 0, FLUSH = 1, PRESENT = 2, CLEAR = 3;
-    localparam logic [6:0] RGBA = 'h00, ST = 'h01, VERTEX = 'h06, KICK = 'h07,
+    localparam logic [6:0] RGBA = 'h00, ST = 'h01, VERTEX = 'h06, KICK = 'h07, KICK_REVERSED = 'h08,
         PALETTE0 = 'h12, COMBINER = 'h18, RENDER_MODE = 'h30,
         MEM_ADDR = 'h70, MEM_DATA = 'h71;
 

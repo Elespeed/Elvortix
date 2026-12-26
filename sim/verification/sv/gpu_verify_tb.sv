@@ -27,13 +27,25 @@ module gpu_verify_tb;
         .video_blue(video.blue), .debug_stall_prod(1'b0), .irq()
     );
     gpu_axi_driver host(axi);
-    gpu_axi_monitor monitor(axi);
+    gpu_axi_monitor monitor(
+        .bus(axi), .async_clocks(scoreboard.async_clocks),
+        .depth_compare(dut.u_core.u_pixel_pipeline.s0_zwait_done),
+        .z_test_en(dut.u_core.u_pixel_pipeline.z_test_en),
+        .z_write_en(dut.u_core.u_pixel_pipeline.lat_z_write_en),
+        .z_compare(dut.u_core.u_pixel_pipeline.z_compare),
+        .depth_pass(dut.u_core.u_pixel_pipeline.z_test_pass),
+        .frag_z(dut.u_core.u_pixel_pipeline.lat_z),
+        .buf_z(dut.u_core.u_pixel_pipeline.zbuf_read_data),
+        .z_write_req(dut.u_core.u_pixel_pipeline.zbuf_write_req),
+        .pipeline_empty(dut.u_core.u_pixel_pipeline.pipeline_empty)
+    );
     gpu_vram_sampler vram();
     gpu_video_monitor scanout(video);
     gpu_scoreboard scoreboard();
 
     string cmd_file, neg_mode = "none";
     bit configured, smoke, flip_pixel, negative_seen;
+    int frame_id = 1;
     int flip_x = 10, flip_y = 20;
     int unsigned submitted;
     pixel_t smoke_rgb[], smoke_z[];
@@ -56,6 +68,7 @@ module gpu_verify_tb;
     end
 
     task automatic finish_test;
+        monitor.write_frame_events(scoreboard.hw_events_fd, frame_id);
         scoreboard.finish_result(monitor.checks, monitor.failures, monitor.first_error);
     endtask
 
@@ -141,6 +154,8 @@ module gpu_verify_tb;
             f.timing_diff = scanout.timing_errors;
         end else f.video = 0;
         scoreboard.record_frame(f);
+        monitor.write_frame_events(scoreboard.hw_events_fd, id);
+        frame_id = id + 1;
         if (negative_seen && !f.first_diff.valid) stop_test("pixel injection escaped detection");
         if (scoreboard.failed) finish_test();
     endtask
@@ -327,6 +342,7 @@ module gpu_verify_tb;
         void'($value$plusargs("SEED=%d", seed));
         void'($value$plusargs("NEG_MODE=%s", neg_mode));
         scoreboard.seed = seed;
+        scoreboard.open_hw_events();
         scoreboard.async_clocks = $test$plusargs("ASYNC_CLOCKS");
         if (scoreboard.async_clocks) begin
             pixel_half_ns = 19.7;
