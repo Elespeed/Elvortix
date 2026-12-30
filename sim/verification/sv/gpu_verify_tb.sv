@@ -42,6 +42,7 @@ module gpu_verify_tb;
     gpu_vram_sampler vram();
     gpu_video_monitor scanout(video);
     gpu_scoreboard scoreboard();
+    gpu_perf_monitor perf(core_clk, pixel_clk, axi);
 
     string cmd_file, neg_mode = "none";
     bit configured, smoke, flip_pixel, negative_seen;
@@ -69,6 +70,7 @@ module gpu_verify_tb;
 
     task automatic finish_test;
         monitor.write_frame_events(scoreboard.hw_events_fd, frame_id);
+        perf.finish();
         scoreboard.finish_result(monitor.checks, monitor.failures, monitor.first_error);
     endtask
 
@@ -80,6 +82,7 @@ module gpu_verify_tb;
     task automatic reset_gpu;
         logic [31:0] value;
         longint unsigned deadline;
+        perf.reset_begin();
         host.reset_bus();
         submitted = 0;
         deadline = monitor.cycles + 400000;
@@ -153,6 +156,7 @@ module gpu_verify_tb;
             f.video_diff = diffs;
             f.timing_diff = scanout.timing_errors;
         end else f.video = 0;
+        perf.frame(id);
         scoreboard.record_frame(f);
         monitor.write_frame_events(scoreboard.hw_events_fd, id);
         frame_id = id + 1;
@@ -360,6 +364,7 @@ module gpu_verify_tb;
             $dumpfile(vcd_file);
             $dumpvars(1, gpu_verify_tb);
         end
+        perf.start(scoreboard.out_dir, scoreboard.async_clocks, core_half_ns, pixel_half_ns);
         configured = 1;
         reset_gpu();
         case (neg_mode)
@@ -386,3 +391,352 @@ module gpu_verify_tb;
         finish_test();
     end
 endmodule
+
+
+// 与 TB 同编译单元，沿用 R2 的文件清单。
+`define DUT gpu_verify_tb.dut
+`define CORE `DUT.u_core
+`define RAST `CORE.u_rasterizer
+`define EDGE `RAST.u_edge_walk
+`define PIX `CORE.u_pixel_pipeline
+`define COLOR `CORE.u_color_tile_cache
+`define ZCACHE `CORE.u_zbuf_tile_cache
+`define MEM `DUT.u_vram
+`define SCAN `DUT.u_scanout
+
+module gpu_perf_monitor(input logic core_clk, pixel_clk, input gpu_axi_if bus);
+    typedef enum int {
+        INIT, CLEAR, DRAW, FLUSH, PRESENT, IDLE, TRIANGLES_SUBMITTED, TRIANGLES_ACCEPTED,
+        TRIANGLES_DEGENERATE_SKIPPED, TRIANGLES_RETIRED, BBOX_CANDIDATES_TESTED, BBOX_PIXELS_COVERED,
+        FRAGMENTS_EMITTED, FRAGMENTS_ACCEPTED, TILE_REJECT_COUNT, Z_TESTS, Z_PASS, Z_REJECT, Z_WRITES,
+        COLOR_WRITES, BLEND_OR_DST_READS, VRAM_RD_REQ, VRAM_RD_ACCEPT, VRAM_RD_ACK, VRAM_WR_REQ, VRAM_WR_ACCEPT,
+        VRAM_WR_ACK, VRAM_WR_BYTES, VRAM_RD_BYTES, VRAM_RD_BURSTS, VRAM_WR_BURSTS, VRAM_STALL_CYCLES,
+        CACHE_HITS, CACHE_MISSES, CACHE_FLUSHES, FIFO_UNDERRUN_COUNT, ACTIVE_PIXELS, VALID_PIXELS,
+        AW_WAIT_CYCLES, W_WAIT_CYCLES, B_STALL_CYCLES, R_STALL_CYCLES,
+        COUNTER_COUNT
+    } counter_t;
+    typedef logic [COUNTER_COUNT-1:0][63:0] counters_t;
+    typedef logic [63:0] cycle_t;
+
+    // RTL 的局部枚举在 Verilator 层次引用中不可移植。
+    localparam logic [3:0] SUB_INIT_START=0, SUB_INIT_WAIT=1, SUB_RAW_SEND=3, SUB_RAW_WAIT=4,
+                           SUB_FLUSH_SEND=5, SUB_FLUSH_WAIT=6, SUB_INVALIDATE_SEND=7,
+                           SUB_INVALIDATE_WAIT=8, SUB_CLEAR_START=9, SUB_CLEAR_WAIT=10,
+                           SUB_PRESENT_WAIT=11;
+    localparam logic [3:0] EDGE_TILE_TEST=1, EDGE_PIXEL_TEST=2, EDGE_PERSP_3=9, CACHE_TAG_RD=8;
+    localparam logic [2:0] RAST_RECIP_WAIT=4;
+    localparam int NO_LEVEL = 3;
+    counters_t total, core_before_edge, frame_base, triangle_base;
+    realtime last_core_edge;
+    cycle_t pixel_active, pixel_valid, pixel_missed;
+    cycle_t fifo_levels [3], frame_fifo_base [3];
+    string triangle_rows[$];
+    cycle_t cycles, frame_start, submit_cycle;
+    int summary_fd, triangles_fd, frame_count, triangle_seq;
+    int reset_epoch;
+    bit enabled, triangle_open, mem_waiting;
+
+    task automatic start(input string dir, input bit async_clocks,
+                         input realtime core_half_ns, pixel_half_ns);
+        int option = 0;
+        string mode;
+        void'($value$plusargs("PERF_EN=%d", option));
+        enabled = option == 1;
+        mode = async_clocks ? "async" : "sync";
+        if (!enabled) return;
+        summary_fd = $fopen({dir, "/perf_summary.json"}, "w");
+        triangles_fd = $fopen({dir, "/perf_triangles.jsonl"}, "w");
+        if (summary_fd == 0 || triangles_fd == 0)
+            $fatal(1, "cannot open performance output files");
+        $fwrite(summary_fd, "{\"schema_version\":1,\"perf_enabled\":true,");
+        $fwrite(summary_fd, "\"clock_mode\":\"%s\",\"core_clk_mhz\":%0.9f,\"pixel_clk_mhz\":%0.9f,",
+                mode, 500.0/core_half_ns, 500.0/pixel_half_ns);
+        $fwrite(summary_fd, "\"frames\":[");
+    endtask
+
+    function automatic counters_t delta(input counters_t current, base);
+        counters_t result;
+        foreach (result[i]) result[i] = current[i] - base[i];
+        return result;
+    endfunction
+
+    function automatic bit on_core_edge();
+        return cycles != 0 && last_core_edge == $realtime;
+    endfunction
+
+    function automatic counters_t snapshot();
+        counters_t result;
+        result = on_core_edge() ? core_before_edge : total;
+        result[ACTIVE_PIXELS] = pixel_active;
+        result[VALID_PIXELS] = pixel_valid;
+        result[FIFO_UNDERRUN_COUNT] = pixel_missed;
+        return result;
+    endfunction
+
+    function automatic int min_level(input bit per_frame);
+        foreach (fifo_levels[i])
+            if (fifo_levels[i] > (per_frame ? frame_fifo_base[i] : 0)) return i;
+        return NO_LEVEL;
+    endfunction
+
+    task automatic close_triangle(input bit retired);
+        counters_t counts;
+        string row;
+        if (!triangle_open) return;
+        counts = delta(total, triangle_base);
+        row = $sformatf("\"cmd_seq\":%0d,\"reset_epoch\":%0d,\"submit_cycle\":%0d",
+                        triangle_seq, reset_epoch, submit_cycle);
+        if (retired)
+            row = {row, $sformatf(",\"retire_cycle\":%0d,\"cycles\":%0d", cycles, cycles-submit_cycle)};
+        else
+            row = {row, ",\"retire_cycle\":null,\"cycles\":null"};
+        row = {row, $sformatf(",\"accepted\":%0d,\"degenerate_skipped\":%0d,",
+                             counts[TRIANGLES_ACCEPTED], counts[TRIANGLES_DEGENERATE_SKIPPED])};
+        row = {row, $sformatf("\"candidates_tested\":%0d,\"pixels_covered\":%0d,",
+                             counts[BBOX_CANDIDATES_TESTED], counts[BBOX_PIXELS_COVERED])};
+        row = {row, $sformatf("\"fragments_emitted\":%0d,\"fragments_accepted\":%0d,",
+                             counts[FRAGMENTS_EMITTED], counts[FRAGMENTS_ACCEPTED])};
+        row = {row, $sformatf("\"z_tests\":%0d,\"z_pass\":%0d,\"z_reject\":%0d,\"vram_wr_ack\":%0d",
+                             counts[Z_TESTS], counts[Z_PASS], counts[Z_REJECT], counts[VRAM_WR_ACK])};
+        triangle_rows.push_back(row);
+        triangle_open = 0;
+    endtask
+
+    task automatic write_triangles(input int frame_id);
+        foreach (triangle_rows[i])
+            $fwrite(triangles_fd, "{\"frame_id\":%0d,%s}\n", frame_id, triangle_rows[i]);
+        triangle_rows.delete();
+    endtask
+
+    task automatic reset_begin;
+        if (!enabled) return;
+        close_triangle(0);
+        reset_epoch++;
+        mem_waiting = 0;
+    endtask
+
+    // 上升沿读取 RTL 在本拍消耗的握手和状态。
+    always @(posedge core_clk) begin
+        if (enabled && `DUT.core_rst_n) begin
+            if (`DUT.fifo_push && `DUT.fifo_push_data[107:104] == gpu_verify_pkg::RAW &&
+                !`DUT.fifo_push_data[103] && `DUT.fifo_push_data[102:96] inside {7'h07, 7'h08}) begin
+                // R2 驱动等待每条命令退休后才提交下一条。
+                close_triangle(0);
+                triangle_open = 1;
+                triangle_base = total;
+                triangle_seq = int'(`DUT.fifo_push_data[31:0]);
+                submit_cycle = cycles;
+                total[TRIANGLES_SUBMITTED]++;
+            end
+            cycles++;
+            case (`DUT.state)
+                SUB_INIT_START, SUB_INIT_WAIT: total[INIT]++;
+                SUB_CLEAR_START, SUB_CLEAR_WAIT: total[CLEAR]++;
+                SUB_FLUSH_SEND, SUB_FLUSH_WAIT,
+                SUB_INVALIDATE_SEND, SUB_INVALIDATE_WAIT: total[FLUSH]++;
+                SUB_PRESENT_WAIT: total[PRESENT]++;
+                SUB_RAW_SEND, SUB_RAW_WAIT:
+                    if (`DUT.draw_command) total[DRAW]++;
+                    else total[IDLE]++;
+                default: total[IDLE]++;
+            endcase
+
+            if (`CORE.tri_valid && `CORE.rast_ready) total[TRIANGLES_ACCEPTED]++;
+            if (`RAST.setup_state == RAST_RECIP_WAIT &&
+                `RAST.recip_area_valid_out && `RAST.recip_area_degenerate)
+                total[TRIANGLES_DEGENERATE_SKIPPED]++;
+            if (`EDGE.ew_state == EDGE_TILE_TEST && `EDGE.tile_rejected)
+                total[TILE_REJECT_COUNT]++;
+            if (`EDGE.ew_state == EDGE_PIXEL_TEST) begin
+                total[BBOX_CANDIDATES_TESTED]++;
+                if (`EDGE.inside_triangle) total[BBOX_PIXELS_COVERED]++;
+            end
+            if (`EDGE.ew_state == EDGE_PERSP_3 && `EDGE.next_frag_valid)
+                total[FRAGMENTS_EMITTED]++;
+            if (`PIX.accept_fire) total[FRAGMENTS_ACCEPTED]++;
+            if (`PIX.s0_zwait_done && `PIX.z_test_en) begin
+                total[Z_TESTS]++;
+                if (`PIX.z_test_pass) total[Z_PASS]++;
+                else total[Z_REJECT]++;
+            end
+            if (`ZCACHE.wr_ready) total[Z_WRITES]++;
+            if (`COLOR.wr_ready) total[COLOR_WRITES]++;
+            if (`PIX.color_rd_req && `PIX.color_cache_ready) total[BLEND_OR_DST_READS]++;
+
+            if (`DUT.mem_req && !mem_waiting) begin
+                if (`DUT.mem_we) total[VRAM_WR_REQ]++;
+                else total[VRAM_RD_REQ]++;
+            end
+            mem_waiting = `DUT.mem_req && !`DUT.mem_ready;
+            if (mem_waiting) total[VRAM_STALL_CYCLES]++;
+            if (`DUT.mem_req && `DUT.mem_ready) begin
+                if (`DUT.mem_we) begin
+                    total[VRAM_WR_ACCEPT]++;
+                    if (`DUT.mem_burst_len != 0 && !`MEM.reject) total[VRAM_WR_BURSTS]++;
+                end else begin
+                    total[VRAM_RD_ACCEPT]++;
+                    if (`DUT.mem_burst_len != 0 && !`MEM.reject) total[VRAM_RD_BURSTS]++;
+                end
+            end
+            if (`DUT.mem_ack || `DUT.mem_burst_done) begin
+                if (`MEM.req_we) total[VRAM_WR_ACK]++;
+                else total[VRAM_RD_ACK]++;
+            end
+            if (`MEM.beat_access) begin
+                if (`MEM.req_we) total[VRAM_WR_BYTES] += 64'($countones(`MEM.write_bytes));
+                else total[VRAM_RD_BYTES] += `MEM.req_single ? 4 : 2;
+            end
+
+            if (!`COLOR.invalidate) begin
+                if (`COLOR.cache_ready && (`COLOR.rd_req || `COLOR.wr_req) && `COLOR.fast_hit)
+                    total[CACHE_HITS]++;
+                if (`COLOR.state == CACHE_TAG_RD) begin
+                    if (`COLOR.any_hit) total[CACHE_HITS]++;
+                    else total[CACHE_MISSES]++;
+                end
+            end
+            if (`COLOR.flush_done) total[CACHE_FLUSHES]++;
+            if (!`ZCACHE.invalidate && !`ZCACHE.uninit_clear_req) begin
+                if (`ZCACHE.cache_ready && (`ZCACHE.rd_req || `ZCACHE.wr_req) && `ZCACHE.fast_hit)
+                    total[CACHE_HITS]++;
+                if (`ZCACHE.state == CACHE_TAG_RD) begin
+                    if (`ZCACHE.any_hit) total[CACHE_HITS]++;
+                    else total[CACHE_MISSES]++;
+                end
+            end
+            if (`ZCACHE.flush_done) total[CACHE_FLUSHES]++;
+
+            if (bus.awvalid && !bus.awready) total[AW_WAIT_CYCLES]++;
+            if (bus.wvalid && !bus.wready) total[W_WAIT_CYCLES]++;
+            if (bus.bvalid && !bus.bready) total[B_STALL_CYCLES]++;
+            if (bus.rvalid && !bus.rready) total[R_STALL_CYCLES]++;
+
+            if (`DUT.draw_done_pulse) begin
+                total[TRIANGLES_RETIRED]++;
+                close_triangle(1);
+            end else if (`DUT.cmd_retire_pulse && `DUT.draw_command) close_triangle(0);
+        end
+    end
+
+    // 非阻塞更新使同一仿真时刻的帧快照位于像素采样沿之前。
+    always @(posedge pixel_clk) begin
+        if (enabled && `DUT.pixel_rst_n) begin
+            if (`SCAN.active_pixel) pixel_active <= pixel_active + 1;
+            if (`SCAN.show_pixel) pixel_valid <= pixel_valid + 1;
+            if (`SCAN.missed_pixel) pixel_missed <= pixel_missed + 1;
+            if (`SCAN.display_enabled && `SCAN.first_line_pixel)
+                fifo_levels[`SCAN.avail_lines] <= fifo_levels[`SCAN.avail_lines] + 1;
+        end
+    end
+
+    task automatic write_counts(input counters_t counts, cycle_t elapsed, int min_level);
+        $fwrite(summary_fd, ",\"total_cycles\":%0d,\"core_only_cycles\":%0d,\"end_to_end_cycles\":%0d",
+                elapsed, counts[INIT]+counts[CLEAR]+counts[DRAW]+counts[FLUSH], elapsed);
+        $fwrite(summary_fd, ",\"phase_cycles\":{");
+        $fwrite(summary_fd, "\"init\":%0d", counts[INIT]);
+        $fwrite(summary_fd, ",\"clear\":%0d", counts[CLEAR]);
+        $fwrite(summary_fd, ",\"draw\":%0d", counts[DRAW]);
+        $fwrite(summary_fd, ",\"flush\":%0d", counts[FLUSH]);
+        $fwrite(summary_fd, ",\"present\":%0d", counts[PRESENT]);
+        $fwrite(summary_fd, ",\"idle\":%0d", counts[IDLE]);
+        $fwrite(summary_fd, "}");
+
+        $fwrite(summary_fd, ",\"geometry\":{");
+        $fwrite(summary_fd, "\"triangles_submitted\":%0d", counts[TRIANGLES_SUBMITTED]);
+        $fwrite(summary_fd, ",\"triangles_accepted\":%0d", counts[TRIANGLES_ACCEPTED]);
+        $fwrite(summary_fd, ",\"triangles_degenerate_skipped\":%0d", counts[TRIANGLES_DEGENERATE_SKIPPED]);
+        $fwrite(summary_fd, ",\"triangles_retired\":%0d", counts[TRIANGLES_RETIRED]);
+        $fwrite(summary_fd, ",\"bbox_candidates_tested\":%0d", counts[BBOX_CANDIDATES_TESTED]);
+        $fwrite(summary_fd, ",\"bbox_pixels_covered\":%0d", counts[BBOX_PIXELS_COVERED]);
+        $fwrite(summary_fd, ",\"fragments_emitted\":%0d", counts[FRAGMENTS_EMITTED]);
+        $fwrite(summary_fd, ",\"fragments_accepted\":%0d", counts[FRAGMENTS_ACCEPTED]);
+        $fwrite(summary_fd, ",\"tile_reject_count\":%0d", counts[TILE_REJECT_COUNT]);
+        $fwrite(summary_fd, ",\"tile_full_cover_count\":null");
+        $fwrite(summary_fd, ",\"hiz_reject_count\":0");
+        $fwrite(summary_fd, ",\"hiz_enabled\":false");
+        $fwrite(summary_fd, "}");
+
+        $fwrite(summary_fd, ",\"pixel_pipeline\":{");
+        $fwrite(summary_fd, "\"z_tests\":%0d", counts[Z_TESTS]);
+        $fwrite(summary_fd, ",\"z_pass\":%0d", counts[Z_PASS]);
+        $fwrite(summary_fd, ",\"z_reject\":%0d", counts[Z_REJECT]);
+        $fwrite(summary_fd, ",\"z_writes\":%0d", counts[Z_WRITES]);
+        $fwrite(summary_fd, ",\"color_writes\":%0d", counts[COLOR_WRITES]);
+        $fwrite(summary_fd, ",\"blend_or_dst_reads\":%0d", counts[BLEND_OR_DST_READS]);
+        $fwrite(summary_fd, "}");
+
+        $fwrite(summary_fd, ",\"memory\":{");
+        $fwrite(summary_fd, "\"vram_rd_req\":%0d", counts[VRAM_RD_REQ]);
+        $fwrite(summary_fd, ",\"vram_rd_accept\":%0d", counts[VRAM_RD_ACCEPT]);
+        $fwrite(summary_fd, ",\"vram_rd_ack\":%0d", counts[VRAM_RD_ACK]);
+        $fwrite(summary_fd, ",\"vram_wr_req\":%0d", counts[VRAM_WR_REQ]);
+        $fwrite(summary_fd, ",\"vram_wr_accept\":%0d", counts[VRAM_WR_ACCEPT]);
+        $fwrite(summary_fd, ",\"vram_wr_ack\":%0d", counts[VRAM_WR_ACK]);
+        $fwrite(summary_fd, ",\"vram_wr_bytes\":%0d", counts[VRAM_WR_BYTES]);
+        $fwrite(summary_fd, ",\"vram_rd_bytes\":%0d", counts[VRAM_RD_BYTES]);
+        $fwrite(summary_fd, ",\"vram_rd_bursts\":%0d", counts[VRAM_RD_BURSTS]);
+        $fwrite(summary_fd, ",\"vram_wr_bursts\":%0d", counts[VRAM_WR_BURSTS]);
+        $fwrite(summary_fd, ",\"vram_stall_cycles\":%0d", counts[VRAM_STALL_CYCLES]);
+        $fwrite(summary_fd, ",\"cache_hits\":%0d", counts[CACHE_HITS]);
+        $fwrite(summary_fd, ",\"cache_misses\":%0d", counts[CACHE_MISSES]);
+        $fwrite(summary_fd, ",\"cache_flushes\":%0d", counts[CACHE_FLUSHES]);
+        $fwrite(summary_fd, "}");
+
+        $fwrite(summary_fd, ",\"scanout\":{");
+        $fwrite(summary_fd, "\"fifo_underrun_count\":%0d", counts[FIFO_UNDERRUN_COUNT]);
+        $fwrite(summary_fd, ",\"active_pixels\":%0d", counts[ACTIVE_PIXELS]);
+        $fwrite(summary_fd, ",\"valid_pixels\":%0d", counts[VALID_PIXELS]);
+        if (min_level == NO_LEVEL) $fwrite(summary_fd, ",\"fifo_min_level\":null");
+        else $fwrite(summary_fd, ",\"fifo_min_level\":%0d", min_level);
+        $fwrite(summary_fd, "}");
+
+        $fwrite(summary_fd, ",\"axi_backpressure\":{");
+        $fwrite(summary_fd, "\"aw_wait_cycles\":%0d", counts[AW_WAIT_CYCLES]);
+        $fwrite(summary_fd, ",\"w_wait_cycles\":%0d", counts[W_WAIT_CYCLES]);
+        $fwrite(summary_fd, ",\"b_stall_cycles\":%0d", counts[B_STALL_CYCLES]);
+        $fwrite(summary_fd, ",\"r_stall_cycles\":%0d", counts[R_STALL_CYCLES]);
+        $fwrite(summary_fd, "}");
+    endtask
+
+    task automatic frame(input int frame_id);
+        counters_t current;
+        cycle_t frame_end;
+        if (!enabled) return;
+        current = snapshot();
+        frame_end = cycles - (on_core_edge() ? 1 : 0);
+        if (frame_count != 0) $fwrite(summary_fd, ",");
+        $fwrite(summary_fd, "\n{\"frame_id\":%0d,\"start_cycle\":%0d,\"end_cycle\":%0d",
+                frame_id, frame_start, frame_end);
+        write_counts(delta(current, frame_base), frame_end-frame_start, min_level(1));
+        write_triangles(frame_id);
+        $fwrite(summary_fd, "}");
+        frame_count++;
+        frame_start = frame_end;
+        frame_base = current;
+        frame_fifo_base = fifo_levels;
+    endtask
+
+    task automatic finish;
+        if (!enabled || summary_fd == 0) return;
+        close_triangle(0);
+        write_triangles(gpu_verify_tb.frame_id);
+        $fwrite(summary_fd, "\n]");
+        write_counts(snapshot(), cycles - (on_core_edge() ? 1 : 0), min_level(0));
+        $fwrite(summary_fd, ",\"signal_availability\":{\"tile_full_cover_count\":\"unimplemented_in_rtl\",");
+        $fwrite(summary_fd, "\"fifo_min_level\":\"observable_when_display_enabled\"},");
+        $fwrite(summary_fd, "\"triangles_file\":\"perf_triangles.jsonl\"}\n");
+        $fclose(summary_fd);
+        $fclose(triangles_fd);
+        summary_fd = 0;
+    endtask
+endmodule
+
+`undef DUT
+`undef CORE
+`undef RAST
+`undef EDGE
+`undef PIX
+`undef MEM
+`undef SCAN
+`undef COLOR
+`undef ZCACHE
