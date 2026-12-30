@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 帧回放</title>
+<style>
+body { margin: 2rem auto; max-width: 86rem; padding: 0 1rem; background: #10151c; color: #e3ebf4; font: 16px system-ui; }
+button, select { padding: .4rem; margin-right: .4rem; }
+#panels { display: flex; flex-wrap: wrap; gap: 1rem; }
+section { flex: 1 1 340px; min-width: 0; padding: 1rem; background: #1d2836; border-radius: .5rem; }
+img { width: 100%; max-width: 640px; image-rendering: pixelated; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pass { color: #a0ebae; } .fail { color: #ffb4aa; }
+</style>
+<h1>GPU 帧回放</h1>
+<p id="error" class="fail" role="alert" hidden></p>
+<div id="controls">
+<button id="previous">上一帧</button><button id="next">下一帧</button><button id="play">播放</button>
+<label>视图 <select id="plane">
+<option value="rgb565">颜色 RGB565</option>
+<option value="z16">深度 Z16</option>
+<option value="rgb332">Scanout RGB332</option>
+</select></label>
+<p id="position" aria-live="polite"></p>
+</div>
+<div id="panels"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const byId = id => document.getElementById(id);
+const {sources, labels, fps, error} = JSON.parse(byId("data").textContent);
+const count = Math.max(0, ...sources.map(source => source.frames.length));
+let index = 0;
+let timer = null;
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function draw() {
+  const plane = byId("plane").value;
+  byId("position").textContent = `帧 ${index + 1} / ${count} · ${fps} 离线播放 FPS，非 RTL 实时 FPS`;
+  byId("panels").replaceChildren();
+  for (const source of sources) {
+    const panel = add(byId("panels"), "section", "");
+    add(panel, "h2", `${labels[source.source_kind]} · ${source.status}`).className = source.status.toLowerCase();
+    const frame = source.frames[index];
+    if (!frame) continue;
+    const sampling = source.source_kind === "software_reference"
+      ? "参考模型像素"
+      : plane === "rgb332" ? "实际 PRESENT / scanout" : "FLUSH 完成后的后页采样";
+    add(panel, "p", `帧 ${frame.frame_id} · 页 ${frame.page} · ${sampling}`);
+    if (frame.images[plane]) {
+      const image = add(panel, "img", "");
+      image.alt = `${labels[source.source_kind]} 帧 ${frame.frame_id} ${plane}`;
+      image.src = frame.images[plane];
+      add(panel, "p", `CRC32 ${frame.crc32[plane]}`);
+    } else {
+      add(panel, "p", "此帧未请求 Scanout 采样");
+    }
+    add(panel, "pre", [
+      `场景 SHA256 ${source.scene_sha256}`,
+      source.metrics.git_sha ? `来源 Git SHA ${source.metrics.git_sha}` : "",
+      frame.render_cycles === undefined ? "" : `本帧渲染模拟周期 ${frame.render_cycles}`,
+      JSON.stringify(source.metrics, null, 2)
+    ].filter(Boolean).join("\n"));
+  }
+}
+function step(delta) {
+  index = (index + delta + count) % count;
+  draw();
+}
+byId("previous").onclick = () => step(-1);
+byId("next").onclick = () => step(1);
+byId("plane").onchange = draw;
+byId("play").onclick = () => {
+  if (timer === null) {
+    timer = setInterval(() => step(1), 1000 / fps);
+    byId("play").textContent = "暂停";
+  } else {
+    clearInterval(timer);
+    timer = null;
+    byId("play").textContent = "播放";
+  }
+};
+if (error) {
+  byId("error").hidden = false;
+  byId("error").textContent = error;
+  byId("controls").hidden = true;
+}
+draw();
+</script>
+</html>
