@@ -1,7 +1,7 @@
 # Elvortix GPU 验证第二轮专项回归验收报告（R2）
 
 - **总控单**：Issue #23（关联子单 #18 A / #19 B / #20 C / #21 D / #22 E，承接第一轮 #17 与 `T-776f1aae9a11`）
-- **候选分支**：`gpu-verification/v01-v02-framework`（工作树 `D:\FPGA\Elvortix-gpu-verify`，保留历史报告 `gpu_verify_campaign_report_v1.md`、Elantio 0.1.0 / Elvoye V1 与基线 `FRAME_DUMP_LIMIT(0)`；未合入 `main`，未强推，未触碰 `main` 工作区，未开展 SoC 集成）
+- **候选分支**：`gpu-verification/v01-v02-framework`（独立工作树 `<r2-worktree>`，保留历史报告 `gpu_verify_campaign_report_v1.md`、Elantio 0.1.0 / Elvoye V1 与基线 `FRAME_DUMP_LIMIT(0)`；未合入 `main`，未强推，未触碰 `main` 工作区，未开展 SoC 集成）
 - **Elvoye 任务**：`T-4e2fd0571c07`（`actor=gemini`, `runtime=t3-code`, `role=architect`, `session=sess-095da748904b`）
 - **最终验收代码提交**：`58b9465837f3e026e5f6e025f9c36e0945cd3683`（文档与 Elvoye 收尾提交紧随其后，不改动 RTL/SV/参考模型）
 

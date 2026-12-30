@@ -1,7 +1,7 @@
 # Elvortix GPU Verify R2 共享接口契约与写入者分工（Issue #23 / #18–#22）
 
 - **基线**：`gpu-verification/v01-v02-framework @ e9982f01757f5f6731203cb8f745d245df0bd1c1`
-- **工作树**：`D:\FPGA\Elvortix-gpu-verify`（严禁触碰 `D:\FPGA\Elvortex` `main`）
+- **工作树**：`<r2-worktree>`（严禁触碰 `<main-worktree>` `main`）
 - **冻结旧集**：`sim/verification/spec/r1_frozen_44_manifest.json`（完整保存 R1 `campaign_v2_after_fix` 的 44 例输入，含 10 定向 + 12 随机 + 5 压力 + 17 缺口补测，不随新覆盖算法漂移）。
 
 ---

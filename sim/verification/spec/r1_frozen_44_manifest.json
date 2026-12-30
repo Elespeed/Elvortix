@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_commit": "e9982f01757f5f6731203cb8f745d245df0bd1c1",
-  "source_summary": "D:\\FPGA\\Electrix-3d-elantio-workspace\\gpu-verify-campaign\\campaign_v2_after_fix\\campaign_summary.json",
+  "source_summary": "<external-workspace>/gpu-verify-campaign/campaign_v2_after_fix/campaign_summary.json",
   "total_cases": 44,
   "r1_passed": 34,
   "r1_failed": 10,
