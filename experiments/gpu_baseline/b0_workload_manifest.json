@@ -1,0 +1,132 @@
+{
+  "baseline": "B0",
+  "cases": [
+    {
+      "case": "small",
+      "check_video": false,
+      "expected": "小三角形",
+      "frame_count": 1,
+      "scene_sha256": "77d9bc5c84154fe4402cd7044121f8f3dbb32d521fc8b752ecb023dd30d8645a",
+      "seed": 2801,
+      "triangle_count": 1
+    },
+    {
+      "case": "medium",
+      "check_video": true,
+      "expected": "中等三角形，检查 scanout",
+      "frame_count": 1,
+      "scene_sha256": "534617504b964a17823eec47792e02c5eabb3e789caee0d9947fa5cda5f19742",
+      "seed": 2802,
+      "triangle_count": 1
+    },
+    {
+      "case": "large",
+      "check_video": false,
+      "expected": "大三角形，跨多个 Tile",
+      "frame_count": 1,
+      "scene_sha256": "37394e014ba3036d1b951b15b4744f099be732670b0c3775f723fe39100d2ec7",
+      "seed": 2803,
+      "triangle_count": 1
+    },
+    {
+      "case": "sliver",
+      "check_video": false,
+      "expected": "细长斜三角形，边界框内覆盖稀疏",
+      "frame_count": 1,
+      "scene_sha256": "316afed3631cab99e2f9f38dee335fada7cc899ddc4e41d903dae9f9279962d3",
+      "seed": 2804,
+      "triangle_count": 1
+    },
+    {
+      "case": "degenerate",
+      "check_video": false,
+      "expected": "共线，预期零片元",
+      "frame_count": 1,
+      "scene_sha256": "b5c64ab372cc06cbf6208689f59ba6cce5d4f00b5b4fc7191709420a6a5d4508",
+      "seed": 2805,
+      "triangle_count": 1
+    },
+    {
+      "case": "screen_edge",
+      "check_video": false,
+      "expected": "跨可见区右下边界，仍在合法坐标域",
+      "frame_count": 1,
+      "scene_sha256": "0560e02346e8270fa05c423d248696722dcde5a4733f34ae6eb2167070a87f11",
+      "seed": 2806,
+      "triangle_count": 1
+    },
+    {
+      "case": "low_coverage",
+      "check_video": false,
+      "expected": "屏幕与同尺寸候选框内均为稀疏覆盖",
+      "frame_count": 1,
+      "scene_sha256": "0f47ccd3f9845e916771d0d19752bc3220cb50379b31fb7ce58acf0dd2283a51",
+      "seed": 2807,
+      "triangle_count": 1
+    },
+    {
+      "case": "high_coverage",
+      "check_video": false,
+      "expected": "两三角形覆盖大部分屏幕，共享边遵从基线规则",
+      "frame_count": 1,
+      "scene_sha256": "a32dd9b6221289409ec4ca3fc2f66544eeea2493ba84f3236339a9ebb9904241",
+      "seed": 2808,
+      "triangle_count": 2
+    },
+    {
+      "case": "occlusion_zreject",
+      "check_video": false,
+      "expected": "先近后远，后一个三角形预期被 Reverse-Z 拒绝",
+      "frame_count": 1,
+      "scene_sha256": "79f57188a8898e81b2a39e926b33a70f91c24d70c8515d064c956230c8b77f4d",
+      "seed": 2809,
+      "triangle_count": 2
+    },
+    {
+      "case": "checker_textured",
+      "check_video": false,
+      "expected": "棋盘纹理调色板与 UV 采样",
+      "frame_count": 1,
+      "scene_sha256": "46555c1b7274526f4d971b9a7fefe5d785468433a4f68639a333d70860cf7afc",
+      "seed": 2810,
+      "triangle_count": 1
+    },
+    {
+      "case": "blend_add_dest",
+      "check_video": false,
+      "expected": "同区域二次绘制，读取并混合目的颜色",
+      "frame_count": 1,
+      "scene_sha256": "88498440c0e85a374f6c44acc64b9e2587ccb3a8a289c5c806739051f90f742a",
+      "seed": 2811,
+      "triangle_count": 2
+    },
+    {
+      "case": "locality_coherent",
+      "check_video": false,
+      "expected": "八个等尺寸三角形反复访问相同 Tile",
+      "frame_count": 1,
+      "scene_sha256": "85e45cb2723a2ad0a43f0313ef7eaf3220f5b422c9f25babb3437aadf4e04512",
+      "seed": 2812,
+      "triangle_count": 8
+    },
+    {
+      "case": "locality_scattered",
+      "check_video": false,
+      "expected": "八个等尺寸同对齐三角形访问分散 Tile",
+      "frame_count": 1,
+      "scene_sha256": "bdbb761c4117c333b3e08640d26f5970ac008dc1f537d29eeac937e6c359a327",
+      "seed": 2813,
+      "triangle_count": 8
+    },
+    {
+      "case": "backpressure_stall",
+      "check_video": false,
+      "expected": "固定 AXI 通道延迟和响应反压",
+      "frame_count": 1,
+      "scene_sha256": "c2783a19e4f2c09e29042eea8725c041373ba6db3847c3833980367057f742b0",
+      "seed": 2814,
+      "triangle_count": 1
+    }
+  ],
+  "schema_version": 1
+}
