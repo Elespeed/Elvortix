@@ -1,0 +1,27 @@
+schema_version: 1
+task_id: T-903b8303a167
+title: 'Issue #30：GPU 可视化与科研性能基线（V02b + V03）'
+project_id: null
+status: completed
+actor: gemini
+session: sess-e10b73466e57
+runtime: t3-code
+role: coordinator
+source: github_issue
+issues:
+- '#30'
+source_anchors:
+- github:Elespeed/Elvortix#30
+- elvoye:msg-20261230-elvortix-v02b-v03-01
+created_at: '2026-12-30T23:07:13+08:00'
+updated_at: '2026-12-30T23:35:10+08:00'
+summary: 'Issue #30（V02b + V03）六子单全部交付并完成联合验收：A 独立审核 PASS_WITH_FINDINGS，B->RTL->C 6帧含 scanout 与 C++ 逐位零差异，D->E 14例 B0 性能基线全过，F
+  静态通过/综合 BLOCKED，67/67 单测及最终 smoke/负例门禁全过。'
+next_step: 按报告推荐排序等待宿主裁决下一轮 R01-R03 优化或先修复本机 Vivado 2020.2 环境补跑 F 实际 OOC 综合。
+result: result.md
+history:
+- at: '2026-12-30T23:35:10+08:00'
+  actor: gemini
+  session: sess-e10b73466e57
+  status: completed
+  reason: Status changed
